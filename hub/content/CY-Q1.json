@@ -1,0 +1,13 @@
+{
+  "id": "CY-Q1", "title": "Quiz 1: flow, architecture, RTL", "type": "quiz",
+  "stream": "CY", "hall": "Hall-CY", "status_note": "DRAFT questions for Mano to review (adapted from the Session 1-4 quiz decks)",
+  "instructions": "5 questions, 5 minutes. Work alone.",
+  "show_score_to_player": true,
+  "questions": [
+    {"id": "q1", "text": "What does 'tapeout' mean?", "options": ["Running the first simulation", "Sending the final GDSII to the fab", "Packaging the chip", "Writing the spec"], "answer": 1},
+    {"id": "q2", "text": "Which stage comes straight after RTL design and verification?", "options": ["Floor plan", "Synthesis", "DRC and LVS", "Architecture"], "answer": 1},
+    {"id": "q3", "text": "A bug found after tapeout, compared with one found in RTL simulation, costs:", "options": ["About the same", "Less, because the chip exists", "Far more: a new mask set and months of delay", "Nothing, it is fixed in software"], "answer": 2},
+    {"id": "q4", "text": "Pipelining a long logic path usually gives:", "options": ["Higher throughput, more registers and more latency", "Lower area and lower latency", "Lower power with no cost", "Fewer flip-flops"], "answer": 0},
+    {"id": "q5", "text": "Which block creates flip-flops?", "options": ["always @(*)", "assign", "always @(posedge clk)", "initial"], "answer": 2}
+  ]
+}

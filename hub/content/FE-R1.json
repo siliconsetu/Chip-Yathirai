@@ -1,0 +1,13 @@
+{
+  "id": "FE-R1", "title": "Sign-off review", "type": "roleplay", "stream": "FE", "hall": "Hall-FE",
+  "instructions": "Each team presents its capstone status in 3 minutes. The panel decides go or no-go.",
+  "roles": [
+    {"name": "Design engineer", "brief": "Present the design status with evidence from your reports."},
+    {"name": "Verification engineer", "brief": "Show coverage and the regression result. Be honest about holes."},
+    {"name": "Reviewer", "brief": "Question the team against the sign-off checklist."},
+    {"name": "Project manager", "brief": "Decide go or no-go and give one reason."}
+  ],
+  "checklist": ["Lint clean; simulation passes", "Coverage target met", "Synthesis with no negative slack", "DRC and LVS clean; files submitted"],
+  "decision": ["Go", "No-go"],
+  "rubric": [{"id": "evidence", "name": "Evidence", "max": 5}, {"id": "honesty", "name": "Honesty about open issues", "max": 5}, {"id": "team", "name": "Teamwork", "max": 5}]
+}

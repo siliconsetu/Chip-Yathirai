@@ -1,0 +1,14 @@
+{
+  "id": "FE-Q1", "title": "Quiz 2: floor plan, layout, checks", "type": "quiz",
+  "stream": "FE", "hall": "Hall-FE", "status_note": "DRAFT questions for Mano to review",
+  "instructions": "6 questions, 6 minutes. Work alone.",
+  "show_score_to_player": true,
+  "questions": [
+    {"id": "q1", "text": "What sets the die and core size in a floor plan?", "options": ["Clock frequency", "Cell area and target utilization", "Number of I/O pins only", "The testbench"], "answer": 1},
+    {"id": "q2", "text": "Which are placed first in a floor plan?", "options": ["Standard cells", "Clock buffers", "I/O pins and macros", "Fill cells"], "answer": 2},
+    {"id": "q3", "text": "Congestion means:", "options": ["Too many clocks", "Routing demand is higher than routing supply", "Too few cells", "Negative hold slack"], "answer": 1},
+    {"id": "q4", "text": "DRC checks the layout against:", "options": ["The schematic", "The process design rules", "The timing constraints", "The spec"], "answer": 1},
+    {"id": "q5", "text": "LVS compares:", "options": ["Layout netlist with the intended netlist", "Two timing reports", "RTL with the testbench", "Power with area"], "answer": 0},
+    {"id": "q6", "text": "Which are typical design rules? (pick all)", "multi": true, "options": ["Minimum width", "Minimum spacing", "Clock period", "Enclosure"], "answer": [0, 1, 3]}
+  ]
+}

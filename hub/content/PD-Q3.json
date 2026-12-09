@@ -1,0 +1,83 @@
+{
+ "stream": "PD",
+ "hall": "Hall-PD",
+ "id": "PD-Q3",
+ "title": "DRAFT PD-Q3 Final quiz: physical design",
+ "type": "quiz",
+ "instructions": "Individual. 6 questions, 10 minutes. One submission each.",
+ "show_score_to_player": true,
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Put the flow in order: placement, floor plan, routing, CTS",
+   "options": [
+    "Floor plan, placement, CTS, routing",
+    "Placement, floor plan, routing, CTS",
+    "Floor plan, CTS, placement, routing",
+    "CTS, floor plan, placement, routing"
+   ],
+   "answer": 0,
+   "marks": 1
+  },
+  {
+   "id": "q2",
+   "text": "Which corner is used to check setup, and which for hold?",
+   "options": [
+    "Setup fast, hold slow",
+    "Setup slow, hold fast",
+    "Both typical",
+    "Both fast"
+   ],
+   "answer": 1,
+   "marks": 1
+  },
+  {
+   "id": "q3",
+   "text": "Best first fix for a small hold violation after routing?",
+   "options": [
+    "Add a delay cell on the data path",
+    "Slow the clock",
+    "Re-floor-plan",
+    "Remove the clock tree"
+   ],
+   "answer": 0,
+   "marks": 1
+  },
+  {
+   "id": "q4",
+   "text": "An ECO is...",
+   "options": [
+    "A full restart of the flow",
+    "A small targeted fix without restarting the flow",
+    "A DRC rule",
+    "A type of standard cell"
+   ],
+   "answer": 1,
+   "marks": 1
+  },
+  {
+   "id": "q5",
+   "text": "Which file is sent to the fab?",
+   "options": [
+    "Verilog netlist",
+    "SDC",
+    "GDSII",
+    "Liberty"
+   ],
+   "answer": 2,
+   "marks": 1
+  },
+  {
+   "id": "q6",
+   "text": "Sign-off needs which of these?",
+   "options": [
+    "Only positive setup slack",
+    "DRC clean, LVS clean, timing met in all corners",
+    "Only LVS clean",
+    "Only a GDS file"
+   ],
+   "answer": 1,
+   "marks": 1
+  }
+ ]
+}

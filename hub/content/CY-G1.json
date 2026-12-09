@@ -1,0 +1,16 @@
+{
+  "id": "CY-G1", "title": "Chip-flow card sort", "type": "order",
+  "stream": "CY", "hall": "Hall-CY",
+  "status_note": "PENDING: needs an 'order' type in the hub (see note to the FE thread)",
+  "instructions": "One entry per team. Round 1: drag the nine stages into order. Round 2: match each stage to what goes in and what comes out.",
+  "fastest_bonus": 3,
+  "rounds": [
+    {"id": "r1", "name": "Round 1: order the stages", "kind": "order", "points_per_position": 1,
+     "cards": ["Specification", "Architecture", "RTL design", "Verification", "Synthesis", "Floor plan + placement", "Clock tree + routing", "DRC + LVS", "GDSII to the fab"],
+     "answer": [0, 1, 2, 3, 4, 5, 6, 7, 8]},
+    {"id": "r2", "name": "Round 2: what goes in, what comes out", "kind": "match", "points_per_match": 1,
+     "left": ["Architecture", "RTL design", "Verification", "Synthesis", "Floor plan + placement", "Clock tree + routing", "DRC + LVS"],
+     "right": ["Spec in, block diagram out", "Block diagram in, Verilog out", "Verilog and testbench in, PASS or FAIL out", "Verilog and constraints in, gate-level netlist out", "Netlist in, placed cells out", "Placed cells in, routed layout out", "Layout in, clean reports out"],
+     "answer": [0, 1, 2, 3, 4, 5, 6]}
+  ]
+}

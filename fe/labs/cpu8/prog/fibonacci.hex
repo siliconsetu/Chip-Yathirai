@@ -1,0 +1,16 @@
+// Fibonacci program from the CPU Role Play, plus HALT at address 18.
+// Data: mem[100] = iterations, mem[101] = 1, mem[102] = 1
+@00
+02 64       // 00: LOAD (100) -> D
+00 65       // 02: loop: LOAD (101) -> A
+01 66       // 04: LOAD (102) -> B
+05          // 06: ADD A,B -> C
+00 66       // 07: LOAD (102) -> A
+03 65       // 09: LOAD A -> (101)
+04 66       // 11: LOAD C -> (102)
+06          // 13: DEC D
+07 02       // 14: JMPDNZ loop
+08 66       // 16: OUT (102)
+09          // 18: HALT
+@64
+03 01 01    // 100: iterations = 3, 101: 1, 102: 1

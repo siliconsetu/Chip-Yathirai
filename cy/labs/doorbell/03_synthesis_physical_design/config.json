@@ -1,0 +1,31 @@
+{
+  "//comment": "Chip Yathirai CY Lab 3 - doorbell_top on Sky130, LibreLane config (paths relative to this file)",
+  "DESIGN_NAME": "doorbell_top",
+  "VERILOG_FILES": [
+    "dir::../01_rtl/doorbell_top.v",
+    "dir::../01_rtl/debouncer.v",
+    "dir::../01_rtl/edge_detector.v",
+    "dir::../01_rtl/bcd_counter.v",
+    "dir::../01_rtl/seg7_decoder.v",
+    "dir::../01_rtl/blink_pulse.v",
+    "dir::../01_rtl/sleep_fsm.v"
+  ],
+  "//comment_clock": "Our doorbell is tiny - a relaxed 10ns (100MHz) period gives synthesis/PnR plenty of slack so students see a CLEAN timing report on first try.",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    200,
+    200
+  ],
+  "//comment_pdn": "Default Sky130 power distribution settings are fine for a design this small. Placement density is a percentage in LibreLane.",
+  "PL_TARGET_DENSITY_PCT": 40,
+  "//comment_synth": "Keep synthesis strategy simple/area-focused for a teaching design - see Session 3 trade-off discussion (AREA_0 favors area over speed).",
+  "SYNTH_STRATEGY": "AREA 0",
+  "pdk::sky130A": {
+    "//comment": "Using the SkyWater Sky130 open PDK, high-density standard cell library.",
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd"
+  }
+}

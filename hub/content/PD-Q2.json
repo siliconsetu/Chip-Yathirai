@@ -1,0 +1,83 @@
+{
+ "stream": "PD",
+ "hall": "Hall-PD",
+ "id": "PD-Q2",
+ "title": "DRAFT PD-Q2 Quiz: routing and checks",
+ "type": "quiz",
+ "instructions": "Individual. 6 questions, 8 minutes. One submission each.",
+ "show_score_to_player": true,
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Global routing...",
+   "options": [
+    "Assigns exact tracks and vias",
+    "Assigns nets to regions and estimates congestion",
+    "Places standard cells",
+    "Extracts parasitics"
+   ],
+   "answer": 1,
+   "marks": 1
+  },
+  {
+   "id": "q2",
+   "text": "Why does each metal layer have a preferred direction?",
+   "options": [
+    "For appearance",
+    "To make routing regular and reduce conflicts between layers",
+    "It is required by LVS",
+    "To reduce leakage"
+   ],
+   "answer": 1,
+   "marks": 1
+  },
+  {
+   "id": "q3",
+   "text": "Two metal shapes are closer than the minimum allowed. Which DRC class?",
+   "options": [
+    "Width",
+    "Spacing",
+    "Enclosure",
+    "Density"
+   ],
+   "answer": 1,
+   "marks": 1
+  },
+  {
+   "id": "q4",
+   "text": "LVS reports two nets joined by mistake. This is a...",
+   "options": [
+    "Open",
+    "Short",
+    "Missing device",
+    "Port mismatch"
+   ],
+   "answer": 1,
+   "marks": 1
+  },
+  {
+   "id": "q5",
+   "text": "A long metal wire charges up during fabrication and can damage a gate. Which check finds this?",
+   "options": [
+    "Antenna",
+    "Density",
+    "Width",
+    "Hold timing"
+   ],
+   "answer": 0,
+   "marks": 1
+  },
+  {
+   "id": "q6",
+   "text": "Post-route timing usually shows new violations because...",
+   "options": [
+    "The netlist changed language",
+    "Real extracted wire RC replaces estimates",
+    "The clock period doubled",
+    "DRC fixed them"
+   ],
+   "answer": 1,
+   "marks": 1
+  }
+ ]
+}

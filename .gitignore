@@ -1,0 +1,9 @@
+# build outputs and run data
+dist/
+results/
+__pycache__/
+*.pyc
+obj_dir/
+coverage.dat
+*.vcd
+runs/

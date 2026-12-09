@@ -1,0 +1,7 @@
+{
+  "id": "PD-G1", "title": "Clock tree balancing", "type": "clocktree", "stream": "PD", "hall": "Hall-PD",
+  "instructions": "Add buffers so every sink sees the same delay. Lowest skew wins; ties go to fewer buffers.",
+  "max_per_sink": 10,
+  "buffers": [{"id": "small", "name": "Small buffer", "delay_ps": 10}, {"id": "large", "name": "Large buffer", "delay_ps": 25}],
+  "sinks": [{"id": "S1", "base_ps": 120}, {"id": "S2", "base_ps": 95}, {"id": "S3", "base_ps": 140}, {"id": "S4", "base_ps": 80}]
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scores (volunteer)</title>
+<style>body{font:16px/1.4 system-ui,sans-serif;margin:0;background:#eef1f7;color:#14213d}main{max-width:1200px;margin:0 auto;padding:12px}
+table{border-collapse:collapse;background:#fff;width:100%}th,td{border:1px solid #dde3ee;padding:4px 6px;text-align:center}th{background:#f5f7fb;font-size:13px}
+td.t{text-align:left;font-weight:600}input.c{width:64px;font:inherit;padding:3px;text-align:right;border:1px solid #c8d0e0;border-radius:4px}input.c.ov{background:#fff4cc;border-color:#f5b700}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:0;background:#f5b700;cursor:pointer;margin:2px}button.alt{background:#e4e9f2}.muted{color:#5b6782;font-size:14px}</style></head>
+<body><main><h2>Scores: review and edit</h2>
+<p class="muted">Volunteer only. Do not project this page. Every cell is the team's points for that activity. Type a number and press Enter to override it (yellow cells are overrides). Clear an override to go back to the automatic score. Teams are ranked 1 to N on the board and on each team's own screen.</p>
+<div id="login"><label>PIN <input id="pin" type="password"></label> <button id="go">Enter</button></div>
+<div id="app" hidden>
+ <p><button class="alt" id="dl">Download standings CSV</button> &nbsp; Merge a mistyped team: <input id="rf" placeholder="from" size="10"> into <input id="rt" placeholder="to" size="10"> <button class="alt" id="rn">Merge</button> <span id="msg" class="muted"></span></p>
+ <div id="tbl"></div></div>
+</main><script>
+const $=s=>document.querySelector(s);let pin='',editing=false;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});return r.json()}
+$('#go').onclick=async()=>{pin=$('#pin').value;const r=await api('/api/login',{pin});if(!r.ok)return alert('Wrong PIN');$('#login').hidden=true;$('#app').hidden=false;draw();setInterval(()=>{if(!editing)draw()},4000)};
+$('#dl').onclick=()=>location.href='/api/standings.csv?pin='+encodeURIComponent(pin);
+$('#rn').onclick=async()=>{const r=await api('/api/scores',{pin,action:'rename',from:$('#rf').value,to:$('#rt').value});$('#msg').textContent=r.error||'Merged.';draw()};
+async function draw(){const st=await api('/api/standings?pin='+encodeURIComponent(pin));let ov={};
+ const h=`<table><tr><th>Rank</th><th>Team</th><th>Total</th>${st.activities.map(a=>`<th title="${esc(a.title)}">${esc(a.id)}</th>`).join('')}</tr>`+
+  st.rows.map(r=>`<tr><td>${r.rank}</td><td class="t">${esc(r.team)}</td><td><b>${r.total}</b></td>${st.activities.map(a=>`<td><input class="c ${(r.ov||{})[a.id]?'ov':''}" data-a="${a.id}" data-t="${esc(r.team)}" value="${r.by[a.id]??''}"><br><a href="#" class="clr muted" data-a="${a.id}" data-t="${esc(r.team)}">clear</a></td>`).join('')}</tr>`).join('')+
+  `<tr><td></td><td class="t"><input id="nt" placeholder="new team" size="10"></td><td></td>${st.activities.map(a=>`<td><input class="c nt" data-a="${a.id}"></td>`).join('')}</tr></table>`;
+ $('#tbl').innerHTML=h;
+ document.querySelectorAll('input.c').forEach(i=>{i.onfocus=()=>editing=true;i.onblur=()=>editing=false;
+  i.onkeydown=async e=>{if(e.key!=='Enter')return;const team=i.classList.contains('nt')?$('#nt').value:i.dataset.t;if(!team)return;
+   const r=await api('/api/scores',{pin,action:'set',activity:i.dataset.a,team,score:i.value});$('#msg').textContent=r.error||`Saved ${team} / ${i.dataset.a} = ${i.value}`;editing=false;draw()}});
+ document.querySelectorAll('a.clr').forEach(a=>a.onclick=async e=>{e.preventDefault();await api('/api/scores',{pin,action:'clear',activity:a.dataset.a,team:a.dataset.t});draw()})}
+</script></body></html>

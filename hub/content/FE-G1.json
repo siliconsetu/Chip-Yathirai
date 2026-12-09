@@ -1,0 +1,15 @@
+{
+  "id": "FE-G1", "title": "Layout puzzle", "type": "spot", "stream": "FE", "hall": "Hall-FE",
+  "instructions": "Find and tap the 3 seeded errors, then answer the LVS question.",
+  "points_per_error": 1, "penalty_per_wrong": 0, "first_bonus": 1,
+  "items": [
+    {"id": "L1", "title": "Mini layout 1 (DRAFT)",
+     "grid": {"rows": 4, "cols": 6,
+       "legend": {"m": {"name": "metal1", "color": "#6fa8dc", "label": ""}, "p": {"name": "poly", "color": "#e06666", "label": ""},
+                  "d": {"name": "diffusion", "color": "#93c47d", "label": ""}, "c": {"name": "contact", "color": "#333333", "label": "x"},
+                  ".": {"name": "empty", "color": "#ffffff", "label": ""}},
+       "cells": [["m","m",".","m","m","m"],["d","c","p","d","d","."],["d","d","p","d",".","d"],["m",".","m","m","m","m"]]},
+     "errors": [{"cell": [0, 2]}, {"cell": [2, 4]}, {"cell": [3, 1]}],
+     "question": {"text": "LVS reports an open on net OUT. Which error explains it?", "options": ["Gap in metal1 on row 1", "Gap in diffusion on row 3", "Gap in metal1 on row 4"], "answer": 2, "points": 2}}
+  ]
+}

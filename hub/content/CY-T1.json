@@ -1,0 +1,31 @@
+{
+ "id": "CY-T1",
+ "title": "Install and Discover",
+ "type": "hunt",
+ "stream": "CY",
+ "hall": "Hall-CY",
+ "status_note": "DRAFT clues and tokens: the tokens must be planted in the sample design folder and tool outputs",
+ "instructions": "One entry per group. Each clue checks one tool on your laptops. Type the code word it gives you to unlock the next clue.",
+ "stages": [
+  {
+   "clue": "Open the sample design folder on your free-tools laptop and read README.txt. The code word is on its last line.",
+   "token": "SETU-01"
+  },
+  {
+   "clue": "Simulate the doorbell testbench with Icarus (see README.txt). The PASS line prints the next code word.",
+   "token": "BELL-22"
+  },
+  {
+   "clue": "Open the waveform in GTKWave. The code word is the name of the signal that pulses once for each button press.",
+   "token": "press_pulse"
+  },
+  {
+   "clue": "On your licensed laptop, open the sample project in Crucible and run it. The run log prints the code word.",
+   "token": "CRUCIBLE-47"
+  },
+  {
+   "clue": "Open sample.gds in KLayout. The code word is the top cell's name.",
+   "token": "DOORBELL_TOP"
+  }
+ ]
+}

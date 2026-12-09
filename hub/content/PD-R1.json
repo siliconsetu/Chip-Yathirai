@@ -1,0 +1,45 @@
+{
+ "stream": "PD",
+ "hall": "Hall-PD",
+ "id": "PD-R1",
+ "title": "DRAFT PD-R1 Floor plan review",
+ "type": "roleplay",
+ "instructions": "Teams of 4. Scenario: A 2 mm x 2 mm block: two SRAM macros placed in the centre touching each other, the 8-bit data bus pins scattered on all four sides, power stripes stopping short of the macros, core utilization 75%. Each role raises its concern in 5 minutes; the reviewer states the three changes.",
+ "roles": [
+  {
+   "name": "Floor-plan engineer",
+   "brief": "Defend the plan, then accept or push back on each concern with a reason."
+  },
+  {
+   "name": "Timing engineer",
+   "brief": "Raise the bus-pin scatter and long paths to the macros. Ask for pins grouped near the logic."
+  },
+  {
+   "name": "Power engineer",
+   "brief": "Raise the gap in the power stripes and IR-drop risk at the macros."
+  },
+  {
+   "name": "Reviewer (chair)",
+   "brief": "Keep time, hear each role, then submit the three changes the team will make."
+  }
+ ],
+ "checklist": [
+  "Macro placement and channels",
+  "I/O pin order and grouping",
+  "Power rings and stripes, IR drop",
+  "Utilization and congestion"
+ ],
+ "rubric": [
+  {
+   "id": "changes",
+   "name": "Quality of the three changes",
+   "max": 6
+  },
+  {
+   "id": "reasoning",
+   "name": "Reasoning",
+   "max": 4
+  }
+ ],
+ "notes_for_host": "Model answer: Move macros to the edges with a routing channel between them; Group the data bus pins together on one side near the logic; Extend power rings and stripes around and over the macros; drop utilization to about 50 to 60%"
+}

@@ -1,0 +1,6 @@
+# Generic synthesis of the CPU core (memory left out: it becomes a RAM macro or SRAM).
+read_verilog rtl/cpu8_core.v
+synth -top cpu8_core
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean
+stat

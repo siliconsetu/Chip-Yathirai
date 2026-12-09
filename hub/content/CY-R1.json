@@ -1,0 +1,62 @@
+{
+ "id": "CY-R1",
+ "title": "Architecture review board",
+ "type": "roleplay",
+ "stream": "CY",
+ "hall": "Hall-CY",
+ "status_note": "DRAFT for Mano to review. Backup scenario: CY-R1-WM (water meter).",
+ "instructions": "Scenario: the smart doorbell with visitor counter. It debounces the button, counts visitors 0 to 9, shows the count on a 7-segment display, blinks an LED and sleeps when idle. Agree one architecture and its main trade-off, then pitch it in 2 minutes.",
+ "roles": [
+  {
+   "name": "Architect",
+   "brief": "Propose the block diagram: debouncer, edge detector, counter, 7-segment decoder, blink pulse and sleep FSM. Lead the pitch."
+  },
+  {
+   "name": "Power lead",
+   "brief": "The doorbell runs on batteries. Push for sleep mode and clock gating, and say what must stay awake."
+  },
+  {
+   "name": "Performance lead",
+   "brief": "No press may be missed or counted twice. Check the debounce time and the clock speed."
+  },
+  {
+   "name": "Area and cost lead",
+   "brief": "Target a few hundred cells. Question every extra counter bit and register."
+  },
+  {
+   "name": "Product owner",
+   "brief": "Compare fixed-function logic with a small programmable CPU core. Which fits if the spec keeps changing?"
+  },
+  {
+   "name": "Presenter",
+   "brief": "Open the pitch with the trade-off in one sentence and keep the team to 2 minutes."
+  }
+ ],
+ "checklist": [
+  "Block diagram with at least 4 blocks",
+  "One stated trade-off, in power, performance or area terms",
+  "What stays awake in sleep mode, and why",
+  "Fixed-function or programmable core, with a reason"
+ ],
+ "decision": [
+  "Approve",
+  "Revise"
+ ],
+ "rubric": [
+  {
+   "id": "tradeoff",
+   "name": "Clarity of the trade-off",
+   "max": 5
+  },
+  {
+   "id": "ppa",
+   "name": "Use of power, performance and area",
+   "max": 5
+  },
+  {
+   "id": "team",
+   "name": "Teamwork",
+   "max": 5
+  }
+ ]
+}

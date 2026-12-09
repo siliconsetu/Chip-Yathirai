@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Scoreboard</title>
+<style>body{margin:0;font:28px/1.3 system-ui,sans-serif;background:#1f3a68;color:#fff}main{padding:24px 40px}h1{font-size:40px;margin:0 0 10px}
+.a{background:#ffffff14;border-radius:14px;padding:16px 24px;margin:14px 0}td{padding:6px 18px}.muted{color:#c9d3e6;font-size:22px}</style></head>
+<body><main><h1>Chip Yathirai · live board</h1><div id="join" style="display:flex;gap:28px;align-items:center;background:#fff;color:#14213d;border-radius:14px;padding:16px 24px;margin:0 0 12px"><div id="qr" style="width:150px;height:150px"></div><div><div style="font-size:24px">Join on your phone or laptop (same wifi):</div><div id="url" style="font-size:44px;font-weight:700"></div><div class="muted" style="color:#5b6782">Answers are never shown here.</div></div></div><div id="b"></div></main>
+<script src="/qrcode.js"></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function standings(){const st=await (await fetch('/api/standings')).json();
+ return st.rows.length?`<div class="a"><b>Overall standings</b><table>${st.rows.map(r=>`<tr><td>${r.rank}</td><td>${esc(r.team)}</td><td>${r.total}</td></tr>`).join('')}</table></div>`:''}
+async function draw(){const acts=(await (await fetch('/api/activities')).json()).filter(a=>a.status==='open'||true);let h='';
+ for(const a of acts){const b=await (await fetch('/api/board/'+a.id)).json();if((b.hidden||!b.rows||!b.rows.length)&&a.type!=='quizoff'){if(a.status==='open')h+=`<div class="a"><b>${esc(a.title)}</b> <span class="muted">open now</span></div>`;continue}
+  let cq='';if(a.type==='quizoff'&&a.status==='open'){const v=await (await fetch('/api/activity/'+a.id)).json();const c=v.current;
+   if(c)cq=`<p class="muted">${esc(c.round)} · question ${v.q+1} of ${v.total}</p><p><b>${esc(c.text)}</b></p><p>${c.options.map((o,j)=>String.fromCharCode(65+j)+'. '+esc(o)).join(' &nbsp; ')}</p>`}
+  h+=`<div class="a"><b>${esc(a.title)}</b>${cq}<table>${b.rows.slice(0,10).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.who)}</td><td>${esc(r.score)}</td></tr>`).join('')}</table></div>`}
+ h=(await standings())+h;document.getElementById('b').innerHTML=h||'<p class="muted">Waiting for an activity.</p>'}
+async function join(){let url=location.protocol+'//'+location.host+'/';
+ if(/^(localhost|127\.|\[::1\])/.test(location.hostname)){try{const i=await (await fetch('/api/info')).json();
+   const pref=i.urls.find(u=>/192\.168\.137\./.test(u))||i.urls.find(u=>/192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\./.test(u))||i.urls[0];if(pref)url=pref}catch(e){}}
+ document.getElementById('url').textContent=url;
+ if(window.qrcode){const q=qrcode(0,'M');q.addData(url);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}}
+join();draw();setInterval(draw,2000);
+</script></body></html>

@@ -1,0 +1,25 @@
+# PD capstone: GDSII of the CPU8 core
+**Day 4 S1 and S2 (200 min). Submit by 12:30. Pairs.** Lead: Ilavenil. Support: Amudhan when available.
+
+**Brief:** Produce a sign-off clean GDSII of `cpu8_core` on Sky130 at the **fastest clock period you can close**. The target is 5 ns or better _(pilot)_. Defend your result in PD-R2 at 15:20.
+
+## Checklist (tick each one with evidence: report path and value)
+- [ ] `capstone.json` saved, with every change commented
+- [ ] Synthesis: cell count, area, flip-flop count (71 expected)
+- [ ] Floor plan: utilization and pin order stated and justified
+- [ ] Placement: overflow reported
+- [ ] CTS: skew and insertion delay reported
+- [ ] Routing: 0 detailed-routing DRC
+- [ ] Setup slack >= 0 in the slow corner
+- [ ] Hold slack >= 0 in the fast corner
+- [ ] Magic and KLayout DRC: 0
+- [ ] Netgen LVS: circuits match
+- [ ] Antenna: 0, or explained
+- [ ] GDS opened in KLayout, with a screenshot
+- [ ] `final/metrics.csv` attached
+- [ ] Open issues listed honestly
+
+## Submit
+Zip `capstone.json`, `runs/<tag>/final/metrics.csv`, the screenshot and this checklist with values. Name the zip `PD_<pair-name>.zip` and upload it to the hub laptop share. Late submissions are logged.
+
+**Exit checks:** S1: floor plan and placement done. S2: capstone submitted by 12:30.

@@ -1,0 +1,62 @@
+{
+ "id": "CY-R1-WM",
+ "title": "Architecture review board (backup: water meter)",
+ "type": "roleplay",
+ "stream": "CY",
+ "hall": "Hall-CY",
+ "status_note": "Backup scenario for CY-R1. Run only if the Doorbell version is not used.",
+ "instructions": "Scenario: a battery-powered smart water meter controller that counts pulses, stores a day of readings and sends them once a day. Agree one architecture and its main trade-off, then pitch it in 2 minutes.",
+ "roles": [
+  {
+   "name": "Architect",
+   "brief": "Propose the block diagram: counter, memory, control and the link out. Lead the pitch."
+  },
+  {
+   "name": "Power lead",
+   "brief": "The meter runs 5 years on one battery. Push for sleep modes and the least switching."
+  },
+  {
+   "name": "Performance lead",
+   "brief": "Make sure no pulse is missed and the daily send finishes in time."
+  },
+  {
+   "name": "Area and cost lead",
+   "brief": "Target a low-cost chip. Question every extra register and memory block."
+  },
+  {
+   "name": "Memory lead",
+   "brief": "Choose where a day of readings lives: registers, on-chip SRAM or off-chip memory, and say why."
+  },
+  {
+   "name": "Presenter",
+   "brief": "Open the pitch with the trade-off in one sentence and keep the team to 2 minutes."
+  }
+ ],
+ "checklist": [
+  "Block diagram with at least 4 blocks",
+  "One stated trade-off, in power, performance or area terms",
+  "Memory choice with a reason",
+  "What you would change if the spec changed"
+ ],
+ "decision": [
+  "Approve",
+  "Revise"
+ ],
+ "rubric": [
+  {
+   "id": "tradeoff",
+   "name": "Clarity of the trade-off",
+   "max": 5
+  },
+  {
+   "id": "ppa",
+   "name": "Use of power, performance and area",
+   "max": 5
+  },
+  {
+   "id": "team",
+   "name": "Teamwork",
+   "max": 5
+  }
+ ]
+}

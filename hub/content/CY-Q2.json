@@ -1,0 +1,13 @@
+{
+  "id": "CY-Q2", "title": "Mini quiz: synthesis and timing", "type": "quiz",
+  "stream": "CY", "hall": "Hall-CY", "status_note": "DRAFT questions for Mano to review",
+  "instructions": "5 questions, 1 minute each. Work alone.",
+  "show_score_to_player": true,
+  "questions": [
+    {"id": "q1", "text": "What does synthesis produce from RTL?", "options": ["A GDSII layout", "A gate-level netlist", "A testbench", "A timing constraint file"], "answer": 1},
+    {"id": "q2", "text": "Which constraint tells the tool the target clock period?", "options": ["set_input_delay", "create_clock", "set_load", "set_false_path"], "answer": 1},
+    {"id": "q3", "text": "Slack is:", "options": ["Arrival time minus required time", "Required time minus arrival time", "Clock period minus area", "Number of failing paths"], "answer": 1},
+    {"id": "q4", "text": "A path reports slack of -0.3 ns. This means:", "options": ["Timing is met with margin", "Timing is violated", "The path is unconstrained", "Hold is met"], "answer": 1},
+    {"id": "q5", "text": "Which ones does synthesis optimise for, given constraints? (pick all)", "multi": true, "options": ["Area", "Timing", "Test coverage", "Power"], "answer": [0, 1, 3]}
+  ]
+}

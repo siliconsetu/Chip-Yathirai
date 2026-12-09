@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub facilitator</title>
+<style>body{font:17px/1.4 system-ui,sans-serif;margin:0;background:#eef1f7;color:#14213d}main{max-width:960px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}button{font:inherit;padding:6px 12px;margin:2px;border-radius:8px;border:0;background:#f5b700;cursor:pointer}
+button.alt{background:#e4e9f2}.open{color:#1b7f3b;font-weight:700}.closed{color:#888}input{font:inherit;padding:6px}table{width:100%;border-collapse:collapse}td{padding:4px;border-bottom:1px solid #eee}</style></head>
+<body><main><h2>Facilitator</h2><p>Answer keys stay on this laptop. Do not project this page; project <code>/board</code> instead. Review or edit team totals on <a href="/scores">/scores</a>.</p><div id="app"><label>PIN <input id="pin" type="password"></label> <button id="go">Enter</button></div></main>
+<script>
+const $=s=>document.querySelector(s);let pin='';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});return r.json()}
+$('#go').onclick=async()=>{pin=$('#pin').value;const r=await api('/api/login',{pin});if(r.ok){draw();setInterval(draw,3000)}else alert('Wrong PIN')};
+async function act(id,action,extra){await api('/api/host/'+id,{pin,action,...extra});draw()}
+async function draw(){const acts=await api('/api/activities');let h='';
+ for(const a of acts){const st=await api(`/api/state/${a.id}?pin=${encodeURIComponent(pin)}`);const b=await api(`/api/board/${a.id}?pin=${encodeURIComponent(pin)}`);
+  h+=`<div class="card"><b>${esc(a.title)}</b> <small>${a.type} · ${esc(a.stream)} ${esc(a.hall)}</small> · <span class="${st.status}">${st.status}</span> · ${st.submissions} submissions${st.reveal?' · scores shown on board':''}${a.type==='quizoff'?` · question ${st.q+1}`:''}<br>
+  <button onclick="act('${a.id}','${st.status==='open'?'close':'open'}')">${st.status==='open'?'Close':'Open'}</button>
+  <button class="alt" onclick="act('${a.id}','reveal')">${st.reveal?'Hide':'Show'} scores on board</button>
+  ${a.type==='quizoff'?`<button class="alt" onclick="act('${a.id}','prev')">Previous question</button><button onclick="act('${a.id}','next')">Next question</button>`:''}
+  <a href="/api/csv/${a.id}?pin=${encodeURIComponent(pin)}"><button class="alt">Download CSV</button></a>
+  <button class="alt" onclick="const t=prompt('Team or name');const p=t&&prompt('Points to add (negative to subtract)');if(p)act('${a.id}','adjust',{team:t,points:+p})">Adjust points</button>
+  <button class="alt" onclick="if(confirm('Delete all results for this activity?'))act('${a.id}','reset')">Reset</button>
+  <table>${(b.rows||[]).slice(0,15).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.who)}</td><td>${esc(r.score)}</td></tr>`).join('')}</table></div>`}
+ $('#app').innerHTML=h}
+</script></body></html>

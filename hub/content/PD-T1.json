@@ -1,0 +1,106 @@
+{
+ "stream": "PD",
+ "hall": "Hall-PD",
+ "id": "PD-T1",
+ "title": "DRAFT PD-T1 DRC treasure hunt",
+ "type": "spot",
+ "instructions": "Teams of 4. The layout has 6 seeded violations. Mark each one, type the rule, and type the fix. Clues: 1. Two neighbours on met1 are whispering far too close in the upper left. | 2. A met1 wire goes on a diet near the top right. | 3. A via is hanging off the end of its metal. | 4. Net A and net B are holding hands when they should not. | 5. A very long met2 line runs straight into a gate with no protection. | 6. Something is missing at the bottom middle: no metal at all.",
+ "points_per_error": 2,
+ "points_per_rule": 1,
+ "penalty_per_wrong": 0,
+ "first_bonus": 1,
+ "rule_options": [
+  "spacing",
+  "width",
+  "enclosure",
+  "short",
+  "antenna",
+  "density"
+ ],
+ "ask_fix": true,
+ "items": [
+  {
+   "id": "D1",
+   "title": "PD layout with 6 violations",
+   "image": "pd_t1_layout.svg",
+   "errors": [
+    {
+     "rect": [
+      23.3,
+      13.8,
+      23.3,
+      14.2
+     ],
+     "rule": [
+      "spacing",
+      "min spacing",
+      "metal spacing"
+     ]
+    },
+    {
+     "rect": [
+      55.0,
+      13.8,
+      10.0,
+      5.8
+     ],
+     "rule": [
+      "width",
+      "min width",
+      "metal width"
+     ]
+    },
+    {
+     "rect": [
+      15.0,
+      47.5,
+      5.0,
+      8.0
+     ],
+     "rule": [
+      "enclosure",
+      "via enclosure"
+     ]
+    },
+    {
+     "rect": [
+      42.5,
+      46.2,
+      7.5,
+      9.2
+     ],
+     "rule": [
+      "short",
+      "lvs short"
+     ]
+    },
+    {
+     "rect": [
+      77.5,
+      22.5,
+      5.8,
+      68.8
+     ],
+     "rule": [
+      "antenna",
+      "antenna ratio"
+     ]
+    },
+    {
+     "rect": [
+      35.8,
+      68.8,
+      25.8,
+      27.5
+     ],
+     "rule": [
+      "density",
+      "metal density",
+      "min density"
+     ]
+    }
+   ]
+  }
+ ],
+ "notes_for_host": "Fix marking, 1 point each: spacing: Move the jogged wire down or reroute so the gap meets minimum spacing. | width: Widen the narrow segment to at least the minimum width. | enclosure: Extend met1 past the via so it is fully enclosed. | short: Separate net B from net A: shorten or reroute it with legal spacing. | antenna: Add an antenna diode near the gate or break the wire with a layer jump. | density: Add fill metal so the area meets minimum density."
+}

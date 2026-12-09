@@ -1,0 +1,21 @@
+# PD Lab 8: Timing follow-up and remaining labs (self-paced)
+**Day 4 S3, 45 min, then the 17:00 follow-up hour. Individuals or pairs.** Support: Ilavenil, and Amudhan when available.
+
+**Goal:** Find the fastest clock your CPU8 core can meet on Sky130 after routing, then finish any lab you missed.
+
+## Steps
+1. **Fmax sweep.** Copy `base.json` to `sweep.json`. Run the full flow at 8, 6, 5, 4.5 and 4 ns, using tags `p8`, `p6` and so on.
+2. **Fill in the table, then plot WNS against period.**
+
+| Period (ns) | Setup WNS | Hold WNS | Area | Power | Route DRC |
+|---|---|---|---|---|---|
+| 8 | | | | | |
+| 6 | | | | | |
+| 5 | | | | | |
+| 4.5 | | | | | |
+| 4 | | | | | |
+
+3. **Question.** The CPU takes 3 to 6 cycles per instruction. At your best period, how many instructions per second does it run on average for the Fibonacci program?
+4. **Catch up.** Finish any of Labs 1 to 7 that you didn't complete, and log questions for the online follow-up sessions.
+
+**Exit check:** Lab 8 is started and the final quiz is marked.

@@ -1,0 +1,56 @@
+{
+ "stream": "PD",
+ "hall": "Hall-PD",
+ "id": "PD-R2",
+ "title": "DRAFT PD-R2 Sign-off review",
+ "type": "roleplay",
+ "instructions": "Teams of 4. Present capstone status in 3 minutes; the checker and programme manager question it; the panel decides go or no-go.",
+ "roles": [
+  {
+   "name": "Designer (presenter)",
+   "brief": "Present your capstone status in 3 minutes with evidence from your reports."
+  },
+  {
+   "name": "Checker",
+   "brief": "Go down the checklist and ask for the report behind every claim."
+  },
+  {
+   "name": "Programme manager",
+   "brief": "Push for a date; ask what is open and the risk of shipping now."
+  },
+  {
+   "name": "Panel (volunteers or mentors)",
+   "brief": "Record go or no-go with a reason and score the team."
+  }
+ ],
+ "checklist": [
+  "Setup slack >= 0 in the slow corner",
+  "Hold slack >= 0 in the fast corner",
+  "DRC count = 0",
+  "LVS clean",
+  "Antenna clean",
+  "GDSII streamed and opened in KLayout",
+  "Open issues listed honestly"
+ ],
+ "decision": [
+  "Go",
+  "No-go"
+ ],
+ "rubric": [
+  {
+   "id": "evidence",
+   "name": "Evidence",
+   "max": 5
+  },
+  {
+   "id": "honesty",
+   "name": "Honesty about open issues",
+   "max": 5
+  },
+  {
+   "id": "teamwork",
+   "name": "Teamwork",
+   "max": 5
+  }
+ ]
+}

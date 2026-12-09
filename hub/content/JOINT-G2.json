@@ -1,0 +1,129 @@
+{
+  "id": "JOINT-G2",
+  "title": "Cross-track showcase quiz-off",
+  "type": "quizoff",
+  "stream": "JOINT",
+  "hall": "Hall-CY",
+  "instructions": "Mixed teams of 6 (3 FE + 3 PD, some 4 FE + 2 PD). One answer per team per question. Watch the main screen.",
+  "points": 2,
+  "rounds": [
+    {
+      "name": "Round 1: Front End",
+      "multiplier": 1,
+      "questions": [
+        {
+          "text": "Which assignment belongs in a clocked always block?",
+          "options": [
+            "Blocking =",
+            "Non-blocking <=",
+            "assign",
+            "force"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "name": "Round 2: Physical Design",
+      "multiplier": 1,
+      "questions": [
+        {
+          "text": "What does CTS stand for?",
+          "options": [
+            "Clock tree synthesis",
+            "Cell timing summary",
+            "Core track spacing",
+            "Circuit test suite"
+          ],
+          "answer": 0
+        },
+        {
+          "text": "Name the file format sent to the fab.",
+          "options": [
+            "Verilog",
+            "SDC",
+            "GDSII",
+            "LEF"
+          ],
+          "answer": 2
+        },
+        {
+          "text": "Latest minus earliest clock arrival is called?",
+          "options": [
+            "Latency",
+            "Skew",
+            "Jitter",
+            "Slack"
+          ],
+          "answer": 1
+        },
+        {
+          "text": "Which check compares layout to schematic?",
+          "options": [
+            "DRC",
+            "STA",
+            "LVS",
+            "ERC"
+          ],
+          "answer": 2
+        },
+        {
+          "text": "Name one DRC rule class.",
+          "options": [
+            "Setup",
+            "Spacing",
+            "Fan-out",
+            "Toggle"
+          ],
+          "answer": 1
+        },
+        {
+          "text": "Which open PDK do students use in the labs?",
+          "options": [
+            "Sky130",
+            "SCL 0.8 um",
+            "TSMC N3",
+            "GF22"
+          ],
+          "answer": 0
+        },
+        {
+          "text": "A small fix without re-running the whole flow is called?",
+          "options": [
+            "ECO",
+            "DFT",
+            "CTS",
+            "UPF"
+          ],
+          "answer": 0
+        },
+        {
+          "text": "Fix for hold violation: add what on the data path?",
+          "options": [
+            "A pipeline stage",
+            "Delay cells",
+            "A faster clock",
+            "Fill metal"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "name": "Round 3: Shared",
+      "multiplier": 2,
+      "fastest_bonus": 1,
+      "questions": [
+        {
+          "text": "Order the flow: RTL, synthesis, ?",
+          "options": [
+            "Floor plan",
+            "Spec",
+            "Tapeout"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "stream": "PD",
+ "hall": "Hall-PD",
+ "id": "PD-G1",
+ "title": "DRAFT PD-G1 Clock tree balancing",
+ "type": "clocktree",
+ "instructions": "Teams of 4. Add buffers so every flop sees the clock at the same time. Lowest skew wins; ties go to fewer buffers.",
+ "max_per_sink": 10,
+ "buffers": [
+  {
+   "id": "small",
+   "name": "Small buffer",
+   "delay_ps": 10
+  },
+  {
+   "id": "large",
+   "name": "Large buffer",
+   "delay_ps": 25
+  }
+ ],
+ "sinks": [
+  {
+   "id": "FF1",
+   "base_ps": 120
+  },
+  {
+   "id": "FF2",
+   "base_ps": 95
+  },
+  {
+   "id": "FF3",
+   "base_ps": 140
+  },
+  {
+   "id": "FF4",
+   "base_ps": 110
+  },
+  {
+   "id": "FF5",
+   "base_ps": 80
+  },
+  {
+   "id": "FF6",
+   "base_ps": 130
+  },
+  {
+   "id": "FF7",
+   "base_ps": 100
+  },
+  {
+   "id": "FF8",
+   "base_ps": 90
+  }
+ ],
+ "notes_for_host": "Best: skew 0 ps with 18 buffers (all arrive at 140 ps). FF1 2S, FF2 1L+2S, FF3 none, FF4 3S, FF5 2L+1S, FF6 1S, FF7 4S, FF8 2L"
+}

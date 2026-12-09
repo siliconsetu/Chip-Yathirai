@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip Yathirai activities</title>
+<style>
+:root{--bg:#1f3a68;--card:#fff;--ink:#14213d;--acc:#f5b700;--ok:#1b7f3b;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:18px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px}main{max-width:760px;margin:0 auto;padding:0 12px 40px}
+.card{background:var(--card);border-radius:12px;padding:16px;margin:12px 0}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var(--acc);color:#14213d;font-weight:600;cursor:pointer}
+button.alt{background:#e4e9f2}button:disabled{opacity:.5}
+input,select,textarea{font:inherit;padding:10px;border:1px solid #b8c2d6;border-radius:8px;width:100%}
+label{display:block;margin:8px 0}.opt{display:block;padding:10px;border:1px solid #d5dbe7;border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{width:auto;margin-right:8px}details p{white-space:pre-line}.muted{color:#5b6782;font-size:15px}.msg{font-weight:600;margin-top:10px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.tag{font-size:13px;background:#e4e9f2;border-radius:6px;padding:2px 8px;margin-left:6px}
+.grid{display:grid;gap:2px;margin:10px 0;user-select:none}.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;border:1px solid #0002;cursor:pointer}
+.cell.sel{outline:3px solid var(--bad);outline-offset:-3px}.imgwrap{position:relative;margin:10px 0}.imgwrap img{width:100%;display:block}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;width:100%}td,th{padding:6px;border-bottom:1px solid #e4e9f2;text-align:left}
+</style></head><body>
+<header><b>Chip Yathirai</b><span id="me" class="muted" style="color:#dfe6f3"></span></header>
+<div id="myteam" style="display:none;background:#f5b700;color:#14213d;font-weight:700;padding:8px 16px;text-align:center"></div>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+let me=JSON.parse(localStorage.getItem('cy_me')||'null'), cur=null, timer=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});return r.json()}
+function post(id,extra){return api('/api/submit/'+id,{name:me.name,team:me.team,...extra})}
+function showMe(){$('#me').innerHTML=me?esc(me.name)+(me.team?' · '+esc(me.team):'')+' <a href="#" id="chg" style="color:#ffd">change</a>':'';
+  if(me)$('#chg').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('cy_me');start()}}
+function join(){showMe();app.innerHTML=`<div class="card"><h2>Join</h2>
+<label>Your name<input id="n" maxlength="40"></label><label>Team name or number (if your activity uses teams)<input id="t" maxlength="40"></label>
+<button id="go">Join</button></div>`;
+ $('#go').onclick=()=>{const n=$('#n').value.trim(),t=$('#t').value.trim();if(!n&&!t)return;me={name:n,team:t};localStorage.setItem('cy_me',JSON.stringify(me));start()}}
+async function list(){clearInterval(timer);cur=null;showMe();
+ const draw=async()=>{const acts=await api('/api/activities');const open=acts.filter(a=>a.status==='open');
+  app.innerHTML=`<div class="card"><h2>Open activities</h2>${open.length?open.map(a=>`<p><button data-id="${a.id}">${esc(a.title)}</button><span class="tag">${a.type}</span></p>`).join(''):'<p class="muted">Nothing is open yet. This page refreshes by itself.</p>'}</div>`;
+  app.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>openAct(b.dataset.id))};
+ await draw();timer=setInterval(draw,3000)}
+function back(){return `<p><button class="alt" onclick="list()">Back to the list</button></p>`}
+async function openAct(id){clearInterval(timer);const a=await api('/api/activity/'+id);cur=a;
+ const head=`<div class="card"><h2>${esc(a.title)}</h2>${a.instructions?`<p>${esc(a.instructions)}</p>`:''}`;
+ ({quiz,spot,hunt,roleplay,quizoff,clocktree,order})[a.type](a,head)}
+function quiz(a,head){app.innerHTML=head+a.questions.map((q,i)=>`<div class="card" style="border:1px solid #e4e9f2"><b>${i+1}. ${esc(q.text)}</b>${(q.options||[]).map((o,j)=>`<label class="opt"><input type="${q.multi?'checkbox':'radio'}" name="${q.id}" value="${j}">${esc(o)}</label>`).join('')||`<input name="${q.id}" data-text="1">`}</div>`).join('')+`<button id="sub">Submit</button><div id="m" class="msg"></div></div>`+back();
+ $('#sub').onclick=async()=>{const ans={};a.questions.forEach(q=>{const els=[...app.querySelectorAll(`[name="${q.id}"]`)];
+   if(els[0]&&els[0].dataset.text)ans[q.id]=els[0].value;else{const v=els.filter(e=>e.checked).map(e=>+e.value);ans[q.id]=q.multi?v:v[0]}});
+  const r=await post(a.id,{answers:ans});$('#m').className='msg '+(r.ok?'ok':'bad');$('#m').textContent=r.error||(r.score!=null?`Submitted. Score ${r.score} of ${r.total}.`:r.message);if(r.ok)$('#sub').disabled=true}}
+function spot(a,head){let it=a.items[0];const picks=[];
+ const draw=()=>{const sel=`<label>Item <select id="it">${a.items.map(i=>`<option value="${i.id}" ${i.id===it.id?'selected':''}>${esc(i.title||i.id)}</option>`).join('')}</select></label>`;
+  let board='';if(it.grid){const g=it.grid;board=`<div class="grid" style="grid-template-columns:repeat(${g.cols},1fr)">`+g.cells.flatMap((row,r)=>row.map((c,col)=>{const L=(g.legend||{})[c]||{};
+    return `<div class="cell ${picks.some(p=>p.cell&&p.cell[0]==r&&p.cell[1]==col)?'sel':''}" data-r="${r}" data-c="${col}" style="background:${L.color||'#fff'}" title="${esc(L.name||c)}">${esc(L.label??c)}</div>`})).join('')+'</div>'+
+    (g.legend?'<p class="muted">'+Object.values(g.legend).map(L=>`<span style="background:${L.color};padding:0 8px;border:1px solid #0002"> </span> ${esc(L.name)}`).join(' &nbsp; ')+'</p>':'')}
+  else if(it.image){board=`<div class="imgwrap" id="iw"><img src="/media/${encodeURIComponent(it.image)}">${picks.map((p,i)=>`<div class="pin" style="left:${p.x}%;top:${p.y}%">${i+1}</div>`).join('')}</div>`}
+  const rules=a.points_per_rule?picks.map((p,i)=>`<label>Rule broken at mark ${i+1}<input data-i="${i}" class="rule" value="${esc(p.rule||'')}" ${a.rule_options?'list="ro"':''}></label>`).join('')+(a.rule_options?`<datalist id="ro">${a.rule_options.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`:''):'';
+  const q=it.question?`<p><b>${esc(it.question.text)}</b></p>`+it.question.options.map((o,j)=>`<label class="opt"><input type="radio" name="qq" value="${j}">${esc(o)}</label>`).join(''):'';
+  app.innerHTML=head+sel+`<p class="muted">Tap to mark an error, tap again to remove. Marks: ${picks.length}</p>`+board+rules+q+(a.ask_fix?`<label>Suggested fix<textarea id="fx" rows="2"></textarea></label>`:'')+`<button id="sub">Submit this item</button><div id="m" class="msg"></div></div>`+back();
+  $('#it').onchange=e=>{it=a.items.find(i=>i.id===e.target.value);picks.length=0;draw()};
+  app.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{const r=+c.dataset.r,k=+c.dataset.c,i=picks.findIndex(p=>p.cell&&p.cell[0]==r&&p.cell[1]==k);i>=0?picks.splice(i,1):picks.push({cell:[r,k]});draw()});
+  const iw=$('#iw');if(iw)iw.querySelector('img').onclick=e=>{const b=e.target.getBoundingClientRect();picks.push({x:+((e.clientX-b.left)/b.width*100).toFixed(1),y:+((e.clientY-b.top)/b.height*100).toFixed(1)});draw()};
+  if(iw)iw.querySelectorAll('.pin').forEach((p,i)=>p.onclick=()=>{picks.splice(i,1);draw()});
+  app.querySelectorAll('.rule').forEach(r=>r.oninput=()=>picks[+r.dataset.i].rule=r.value);
+  $('#sub').onclick=async()=>{const ch=app.querySelector('[name=qq]:checked');const r=await post(a.id,{item:it.id,picks,choice:ch?+ch.value:null,fix:$('#fx')?.value});
+   $('#m').className='msg '+(r.ok?'ok':'bad');$('#m').textContent=r.error||`Found ${r.found} of ${r.of}. Score ${r.score}.`}};draw()}
+function hunt(a,head){app.innerHTML=head+`<p><b>Clue 1:</b> ${esc(a.stages[0].clue)}</p><div id="clues"></div><label>Token<input id="tok"></label><button id="sub">Check token</button><div id="m" class="msg"></div></div>`+back();
+ $('#sub').onclick=async()=>{const r=await post(a.id,{token:$('#tok').value});$('#m').className='msg '+(r.ok?'ok':'bad');
+  if(r.ok&&r.next_clue){$('#clues').insertAdjacentHTML('beforeend',`<p><b>Clue ${r.solved+1}:</b> ${esc(r.next_clue)}</p>`);$('#tok').value='';$('#m').textContent=`Correct. ${r.solved} solved.`}
+  else $('#m').textContent=r.done?'All stages solved. Well done.':(r.message||r.error)}}
+function roleplay(a,head){app.innerHTML=head+(a.roles||[]).map(r=>`<details class="opt"><summary><b>${esc(r.name)}</b></summary><p>${esc(r.brief)}</p></details>`).join('')+
+ ((a.checklist||[]).length?`<h3>Checklist</h3><ul>${a.checklist.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'')+
+ `<details><summary class="muted">Panel scoring (PIN needed)</summary><label>Team being scored<input id="st"></label>${a.rubric.map(c=>`<label>${esc(c.name)} (0 to ${c.max})<input type="number" min="0" max="${c.max}" data-c="${c.id}" class="rb"></label>`).join('')}
+ ${a.decision?`<label>Decision<select id="dec"><option></option>${a.decision.map(d=>`<option>${esc(d)}</option>`).join('')}</select></label>`:''}<label>Panel PIN<input id="pp" type="password"></label><button id="sub">Save score</button><div id="m" class="msg"></div></details></div>`+back();
+ $('#sub').onclick=async()=>{const sc={};app.querySelectorAll('.rb').forEach(i=>sc[i.dataset.c]=+i.value||0);
+  const r=await api('/api/submit/'+a.id,{name:me.name||'panel',team:$('#st').value,scores:sc,decision:$('#dec')?.value,pin:$('#pp').value});$('#m').className='msg '+(r.ok?'ok':'bad');$('#m').textContent=r.error||`Saved: ${r.score}`}}
+async function quizoff(a,head){let last=-1;const draw=async()=>{const v=await api('/api/activity/'+a.id);if(v.q===last&&$('#qo'))return;last=v.q;
+  const c=v.current;app.innerHTML=head+`<div id="qo">`+(c?`<p class="muted">${esc(c.round)} · question ${v.q+1} of ${v.total}${c.multiplier>1?' · double points':''}</p><p><b>${esc(c.text)}</b></p>`+c.options.map((o,j)=>`<p><button class="alt" style="width:100%;text-align:left" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button></p>`).join('')+`<div id="m" class="msg"></div>`:'<p class="muted">Wait for the next question.</p>')+`</div></div>`+back();
+  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{const r=await post(a.id,{choice:+b.dataset.j});app.querySelectorAll('[data-j]').forEach(x=>x.disabled=true);$('#m').className='msg '+(r.ok?'ok':'bad');$('#m').textContent=r.error||r.message})};
+ await draw();timer=setInterval(draw,1500)}
+function clocktree(a,head){app.innerHTML=head+`<table><tr><th>Sink</th><th>Base (ps)</th>${a.buffers.map(b=>`<th>${esc(b.name||b.id)} (+${b.delay_ps})</th>`).join('')}<th>Total</th></tr>`+
+ a.sinks.map(s=>`<tr><td>${esc(s.id)}</td><td>${s.base_ps}</td>${a.buffers.map(b=>`<td><input type="number" min="0" max="${a.max_per_sink||10}" value="0" data-s="${s.id}" data-b="${b.id}" style="width:70px"></td>`).join('')}<td class="tot" data-s="${s.id}">${s.base_ps}</td></tr>`).join('')+
+ `</table><p id="sk" class="muted"></p><button id="sub">Submit</button><div id="m" class="msg"></div></div>`+back();
+ const calc=()=>{const L=a.sinks.map(s=>{let d=s.base_ps;a.buffers.forEach(b=>d+=(+app.querySelector(`[data-s="${s.id}"][data-b="${b.id}"]`).value||0)*b.delay_ps);app.querySelector(`.tot[data-s="${s.id}"]`).textContent=d;return d});$('#sk').textContent=`Skew now: ${Math.max(...L)-Math.min(...L)} ps`};
+ app.querySelectorAll('input[data-s]').forEach(i=>i.oninput=calc);calc();
+ $('#sub').onclick=async()=>{const bf={};app.querySelectorAll('input[data-s]').forEach(i=>{(bf[i.dataset.s]??={})[i.dataset.b]=+i.value||0});
+  const r=await post(a.id,{buffers:bf});$('#m').className='msg '+(r.ok?'ok':'bad');$('#m').textContent=r.error||`Submitted: skew ${r.skew_ps} ps with ${r.buffers} buffers. You can improve and resubmit.`}}
+function order(a,head){let r=a.rounds[0];let seq=[];const draw=()=>{const sel=`<label>Round <select id="rd">${a.rounds.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`;let body='';
+ if(r.kind==='order'){if(!seq.length)seq=r.cards.map((_,i)=>i);body='<p class="muted">Use the arrows to put the cards in order, first at the top.</p>'+seq.map((c,i)=>`<div class="opt" style="display:flex;gap:8px;align-items:center"><b>${i+1}.</b><span style="flex:1">${esc(r.cards[c])}</span><button class="alt" data-u="${i}">▲</button><button class="alt" data-d="${i}">▼</button></div>`).join('')}
+ else{body='<p class="muted">Pick the matching description for each stage.</p>'+r.left.map((l,i)=>`<label><b>${esc(l)}</b><select class="mt" data-i="${i}"><option value="-1"></option>${r.right.map((x,j)=>`<option value="${j}">${esc(x)}</option>`).join('')}</select></label>`).join('')}
+ app.innerHTML=head+sel+body+`<p><button id="sub">Submit this round</button></p><div id="m" class="msg"></div></div>`+back();
+ $('#rd').onchange=e=>{r=a.rounds.find(x=>x.id===e.target.value);seq=[];draw()};
+ app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[seq[i-1],seq[i]]=[seq[i],seq[i-1]];draw()}});
+ app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(i<seq.length-1){[seq[i+1],seq[i]]=[seq[i],seq[i+1]];draw()}});
+ $('#sub').onclick=async()=>{const ord=r.kind==='order'?seq:[...app.querySelectorAll('.mt')].map(s=>+s.value);const res=await post(a.id,{round:r.id,order:ord});
+  $('#m').className='msg '+(res.ok?'ok':'bad');$('#m').textContent=res.error||`${res.correct} of ${res.of} correct. Score ${res.score}.`}};draw()}
+async function myTeam(){const el=document.getElementById('myteam');if(!me||!me.team){el.style.display='none';return}
+ try{const r=await api('/api/myteam?team='+encodeURIComponent(me.team));el.style.display='block';
+  el.textContent=r.rank?`Team ${r.team}: ${r.total} points · rank ${r.rank} of ${r.of}`:`Team ${r.team}: no points yet`}catch(e){}}
+setInterval(myTeam,5000);
+function start(){myTeam();me?list():join()}start();
+</script></body></html>

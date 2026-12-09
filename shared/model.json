@@ -1,0 +1,955 @@
+{
+ "programme": "Chip Yathirai at Mepco",
+ "subtitle": "Spec to GDSII in four days. Silicon Setu, Ignytion IO, Bharath Semiconductor Society.",
+ "students": {
+  "CY": 112,
+  "FE": 60,
+  "PD": 52
+ },
+ "halls": {
+  "CY": "Hall-CY",
+  "FE": "Hall-FE",
+  "PD": "Hall-PD"
+ },
+ "slots": [
+  {
+   "id": "S1",
+   "start": "09:00",
+   "end": "10:40"
+  },
+  {
+   "id": "B1",
+   "start": "10:40",
+   "end": "11:00",
+   "label": "Break"
+  },
+  {
+   "id": "S2",
+   "start": "11:00",
+   "end": "12:40"
+  },
+  {
+   "id": "L",
+   "start": "12:40",
+   "end": "13:30",
+   "label": "Lunch"
+  },
+  {
+   "id": "S3",
+   "start": "13:30",
+   "end": "15:00"
+  },
+  {
+   "id": "B2",
+   "start": "15:00",
+   "end": "15:20",
+   "label": "Break"
+  },
+  {
+   "id": "S4",
+   "start": "15:20",
+   "end": "17:00"
+  },
+  {
+   "id": "FU",
+   "start": "17:00",
+   "end": "18:00",
+   "label": "Follow-ups, questions, pending lab work and assignments"
+  }
+ ],
+ "days": [
+  {
+   "id": "D0",
+   "label": "Day 0",
+   "note": "Laptop install, about 16:30, 60 min"
+  },
+  {
+   "id": "D1",
+   "label": "Day 1",
+   "note": "Common, Hall-CY"
+  },
+  {
+   "id": "D2",
+   "label": "Day 2",
+   "note": "S1 common, split at 10:40"
+  },
+  {
+   "id": "D3",
+   "label": "Day 3",
+   "note": "FE and PD in parallel"
+  },
+  {
+   "id": "D4",
+   "label": "Day 4",
+   "note": "PD self-paced; joint close"
+  }
+ ],
+ "people": "Mentors: Mano (CY, Front End, main contact); Bharath (PD, Day 2 from 11:00 to the end of Day 3); Amudhan (partner contact, takes sessions whenever available). Volunteers: Ilavenil (all four days), Saranya (Days 1 to 2), Balaji (Days 3 to 4). Tech POC: Day 0 installation. Laptops only; 1 licence seat per 4 students.",
+ "sessions": [
+  {
+   "day": "D0",
+   "slot": "D0",
+   "start": "16:30",
+   "end": "17:30",
+   "stream": "CY",
+   "hall": "Hall-CY",
+   "title": "Laptop install and licence check (1 hour)",
+   "lead": "Mano",
+   "support": "Tech POC (installation), Amudhan, Ilavenil, college IT",
+   "segments": [
+    {
+     "min": 10,
+     "type": "Admin",
+     "text": "Welcome; laptops grouped in fours, one licensed laptop per group"
+    },
+    {
+     "min": 35,
+     "type": "Lab",
+     "text": "Check the kit installed beforehand (free tools and z3 for FE; WSL2, Docker and LibreLane for PD); activate Crucible licences; run a sample design"
+    },
+    {
+     "min": 10,
+     "type": "Activity",
+     "text": "Install and Discover treasure hunt (CY-T1)"
+    },
+    {
+     "min": 5,
+     "type": "Admin",
+     "text": "Join the activity network and open the activity page"
+    }
+   ],
+   "activities": [
+    "CY-T1"
+   ],
+   "source": "Anchor_CY_Chip_Yathirai.pptx slide 3"
+  },
+  {
+   "day": "D1",
+   "slot": "S1",
+   "start": "09:00",
+   "end": "10:40",
+   "stream": "CY",
+   "hall": "Hall-CY",
+   "title": "Intro + Architecture",
+   "lead": "Mano",
+   "support": "Amudhan, Saranya, Ilavenil",
+   "segments": [
+    {
+     "min": 5,
+     "type": "Admin",
+     "text": "Welcome and ground rules"
+    },
+    {
+     "min": 45,
+     "type": "Concept",
+     "text": "Chip flow from spec to silicon; what architecture means; Crucible workspace tour"
+    },
+    {
+     "min": 15,
+     "type": "Demo",
+     "text": "The flow end to end in the tools"
+    },
+    {
+     "min": 20,
+     "type": "Activity",
+     "text": "Chip-flow card sort (CY-G1)"
+    },
+    {
+     "min": 15,
+     "type": "Lab",
+     "text": "Workspace check"
+    }
+   ],
+   "activities": [
+    "CY-G1"
+   ],
+   "source": "Anchor_CY_Chip_Yathirai.pptx slide 9"
+  },
+  {
+   "day": "D1",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "CY",
+   "hall": "Hall-CY",
+   "title": "Architecture trade-offs",
+   "lead": "Mano or Amudhan, whenever available",
+   "support": "Mano, Saranya, Ilavenil",
+   "segments": [
+    {
+     "min": 35,
+     "type": "Concept",
+     "text": "Power, performance, area; pipelining; memory choices"
+    },
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Architecture review board role-play (CY-R1)"
+    },
+    {
+     "min": 35,
+     "type": "Lab",
+     "text": "Spec to block diagram worksheet"
+    }
+   ],
+   "activities": [
+    "CY-R1"
+   ],
+   "source": "Anchor_CY_Chip_Yathirai.pptx slide 19"
+  },
+  {
+   "day": "D1",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "CY",
+   "hall": "Hall-CY",
+   "title": "RTL",
+   "lead": "Mano",
+   "support": "Amudhan, Saranya, Ilavenil",
+   "segments": [
+    {
+     "min": 25,
+     "type": "Concept",
+     "text": "RTL basics: modules, clocks, FSM, synthesizable style"
+    },
+    {
+     "min": 10,
+     "type": "Demo",
+     "text": "Write and simulate a small block"
+    },
+    {
+     "min": 55,
+     "type": "Lab",
+     "text": "Lab 1: spec to RTL, simulate"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_CY_Chip_Yathirai.pptx slide 26"
+  },
+  {
+   "day": "D1",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "CY",
+   "hall": "Hall-CY",
+   "title": "Verification",
+   "lead": "Mano",
+   "support": "Amudhan, Saranya, Ilavenil",
+   "segments": [
+    {
+     "min": 20,
+     "type": "Concept",
+     "text": "Testbenches, waveforms, checking results"
+    },
+    {
+     "min": 60,
+     "type": "Lab",
+     "text": "Lab 2: testbench and simulation of the Lab 1 design"
+    },
+    {
+     "min": 10,
+     "type": "Activity",
+     "text": "Quiz 1 (CY-Q1)"
+    },
+    {
+     "min": 10,
+     "type": "Admin",
+     "text": "Stream briefing; Assignment 1 posted"
+    }
+   ],
+   "activities": [
+    "CY-Q1"
+   ],
+   "source": "Anchor_CY_Chip_Yathirai.pptx slide 33"
+  },
+  {
+   "day": "D2",
+   "slot": "S1",
+   "start": "09:00",
+   "end": "10:40",
+   "stream": "CY",
+   "hall": "Hall-CY",
+   "title": "Synthesis + Timing (last common session)",
+   "lead": "Mano",
+   "support": "Amudhan, Saranya, Ilavenil",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Concept",
+     "text": "RTL to gates, constraints, timing reports"
+    },
+    {
+     "min": 10,
+     "type": "Demo",
+     "text": "Synthesis and timing report walk-through"
+    },
+    {
+     "min": 45,
+     "type": "Lab",
+     "text": "Lab 3: synthesize the Day 1 design, read area and timing"
+    },
+    {
+     "min": 10,
+     "type": "Activity",
+     "text": "Mini quiz (CY-Q2)"
+    },
+    {
+     "min": 5,
+     "type": "Admin",
+     "text": "Split briefing: which hall, who goes where"
+    }
+   ],
+   "activities": [
+    "CY-Q2"
+   ],
+   "source": "Anchor_CY_Chip_Yathirai.pptx slide 42"
+  },
+  {
+   "day": "D2",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Floor plan + Placement (guided)",
+   "lead": "Mano",
+   "support": "Saranya",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Concept",
+     "text": "Floor plan and placement basics"
+    },
+    {
+     "min": 70,
+     "type": "Lab",
+     "text": "Lab 4: guided floor plan and placement"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 3"
+  },
+  {
+   "day": "D2",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Synthesis + timing in depth",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Concept",
+     "text": "Constraints, timing paths and slack, fixing violations"
+    },
+    {
+     "min": 70,
+     "type": "Lab",
+     "text": "PD Lab 1: constraints, synthesis, timing report"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 3"
+  },
+  {
+   "day": "D2",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Layout, DRC, LVS (guided)",
+   "lead": "Mano",
+   "support": "Saranya",
+   "segments": [
+    {
+     "min": 15,
+     "type": "Concept",
+     "text": "Layout view, design rules, layout versus schematic"
+    },
+    {
+     "min": 15,
+     "type": "Demo",
+     "text": "DRC and LVS, mentor-led"
+    },
+    {
+     "min": 60,
+     "type": "Lab",
+     "text": "Lab 5: layout view, run DRC and LVS"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 7"
+  },
+  {
+   "day": "D2",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Floor plan + placement in depth",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 15,
+     "type": "Concept",
+     "text": "Die and core size, IO placement, macros, power plan"
+    },
+    {
+     "min": 35,
+     "type": "Lab",
+     "text": "PD Lab 2: floor plan and power plan"
+    },
+    {
+     "min": 10,
+     "type": "Concept",
+     "text": "Placement, congestion, timing-driven placement"
+    },
+    {
+     "min": 30,
+     "type": "Lab",
+     "text": "PD Lab 3: placement, congestion report, fix hotspots"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 8"
+  },
+  {
+   "day": "D2",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Capstone submission, tapeout",
+   "lead": "Mano",
+   "support": "Saranya",
+   "segments": [
+    {
+     "min": 20,
+     "type": "Lab",
+     "text": "Lab 5 wrap-up: finish DRC and LVS reports"
+    },
+    {
+     "min": 45,
+     "type": "Lab",
+     "text": "Lab 6: capstone submission with tapeout checklist"
+    },
+    {
+     "min": 20,
+     "type": "Activity",
+     "text": "Quiz 2 and layout puzzle game (FE-Q1, FE-G1)"
+    },
+    {
+     "min": 15,
+     "type": "Admin",
+     "text": "FE in-depth briefing; Assignment 2 posted"
+    }
+   ],
+   "activities": [
+    "FE-Q1",
+    "FE-G1"
+   ],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 13"
+  },
+  {
+   "day": "D2",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Clock tree synthesis",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 25,
+     "type": "Concept",
+     "text": "Clock tree goals, skew, buffers"
+    },
+    {
+     "min": 55,
+     "type": "Lab",
+     "text": "PD Lab 4: clock tree and skew report"
+    },
+    {
+     "min": 20,
+     "type": "Activity",
+     "text": "Quiz and clock tree balancing game (PD-Q1, PD-G1)"
+    }
+   ],
+   "activities": [
+    "PD-Q1",
+    "PD-G1"
+   ],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 16"
+  },
+  {
+   "day": "D3",
+   "slot": "S1",
+   "start": "09:00",
+   "end": "10:40",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "RTL in depth",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 20,
+     "type": "Activity",
+     "text": "CPU role-play (FE-RP1)"
+    },
+    {
+     "min": 35,
+     "type": "Concept",
+     "text": "Coding guidelines for synthesis"
+    },
+    {
+     "min": 20,
+     "type": "Demo",
+     "text": "Demo 1: guidelines and timing in the tool"
+    },
+    {
+     "min": 25,
+     "type": "Lab",
+     "text": "Load CPU8 and synthesize"
+    }
+   ],
+   "activities": [
+    "FE-RP1"
+   ],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 21"
+  },
+  {
+   "day": "D3",
+   "slot": "S1",
+   "start": "09:00",
+   "end": "10:40",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Routing in depth",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Concept",
+     "text": "Global and detail routing, ECO"
+    },
+    {
+     "min": 20,
+     "type": "Demo",
+     "text": "Routing demo (recorded for Day 4)"
+    },
+    {
+     "min": 50,
+     "type": "Lab",
+     "text": "Start routing"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 26"
+  },
+  {
+   "day": "D3",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Timing concepts",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 25,
+     "type": "Concept",
+     "text": "Setup and hold, critical paths, constraints"
+    },
+    {
+     "min": 15,
+     "type": "Demo",
+     "text": "Demo 2: fix a failing path"
+    },
+    {
+     "min": 60,
+     "type": "Lab",
+     "text": "Lab 7 starts: refactor RTL for timing"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 28"
+  },
+  {
+   "day": "D3",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Routing lab",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 100,
+     "type": "Lab",
+     "text": "PD Lab 5: route, fix congestion and timing"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 31"
+  },
+  {
+   "day": "D3",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "RTL in depth lab",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 90,
+     "type": "Lab",
+     "text": "Lab 7: meet timing, re-synthesize, compare reports"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 34"
+  },
+  {
+   "day": "D3",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Layout, DRC, LVS in depth",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 15,
+     "type": "Concept",
+     "text": "Rule classes, common violations, LVS mismatches"
+    },
+    {
+     "min": 20,
+     "type": "Demo",
+     "text": "DRC and LVS fix demo (recorded for Day 4)"
+    },
+    {
+     "min": 55,
+     "type": "Lab",
+     "text": "PD Lab 6: fix DRC, reach LVS clean"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 33"
+  },
+  {
+   "day": "D3",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Verification in depth: introduction",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 25,
+     "type": "Concept",
+     "text": "SystemVerilog, OOP, UVM overview"
+    },
+    {
+     "min": 40,
+     "type": "Lab",
+     "text": "Lab 8: first SystemVerilog testbench"
+    },
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Quiz 3 and bug treasure hunt (FE-Q2, FE-T1)"
+    },
+    {
+     "min": 5,
+     "type": "Review",
+     "text": "Day review"
+    }
+   ],
+   "activities": [
+    "FE-Q2",
+    "FE-T1"
+   ],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 36"
+  },
+  {
+   "day": "D3",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Post-route timing + capstone kick-off",
+   "lead": "Bharath",
+   "support": "Ilavenil",
+   "segments": [
+    {
+     "min": 20,
+     "type": "Concept",
+     "text": "Post-route timing, ECO"
+    },
+    {
+     "min": 45,
+     "type": "Lab",
+     "text": "PD Lab 7: post-route timing check"
+    },
+    {
+     "min": 25,
+     "type": "Activity",
+     "text": "Quiz and floor plan review role-play (PD-Q2, PD-R1)"
+    },
+    {
+     "min": 10,
+     "type": "Admin",
+     "text": "Capstone brief and Day 4 plan; hand-over to Amudhan and volunteers"
+    }
+   ],
+   "activities": [
+    "PD-Q2",
+    "PD-R1"
+   ],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 39"
+  },
+  {
+   "day": "D4",
+   "slot": "S1",
+   "start": "09:00",
+   "end": "10:40",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Verification in depth",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Concept",
+     "text": "Constrained random, coverage, assertions"
+    },
+    {
+     "min": 70,
+     "type": "Lab",
+     "text": "Lab 9 starts: random testbench"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 48"
+  },
+  {
+   "day": "D4",
+   "slot": "S1",
+   "start": "09:00",
+   "end": "10:40",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "PD capstone project",
+   "lead": "Ilavenil",
+   "support": "Amudhan (whenever available)",
+   "segments": [
+    {
+     "min": 100,
+     "type": "Lab",
+     "text": "Capstone: GDSII for the assigned design, steps from the checklist"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 49"
+  },
+  {
+   "day": "D4",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Verification lab",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 80,
+     "type": "Lab",
+     "text": "Lab 9: UVM testbench with scoreboard and coverage report"
+    },
+    {
+     "min": 20,
+     "type": "Concept",
+     "text": "Consolidation: common errors, sign-off checklist"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 54"
+  },
+  {
+   "day": "D4",
+   "slot": "S2",
+   "start": "11:00",
+   "end": "12:40",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Capstone continues",
+   "lead": "Ilavenil",
+   "support": "Amudhan (whenever available)",
+   "segments": [
+    {
+     "min": 100,
+     "type": "Lab",
+     "text": "Capstone: clock tree, routing, DRC/LVS; submit by 12:30"
+    }
+   ],
+   "activities": [],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 51"
+  },
+  {
+   "day": "D4",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "FE capstone",
+   "lead": "Mano",
+   "support": "Balaji",
+   "segments": [
+    {
+     "min": 75,
+     "type": "Lab",
+     "text": "FE capstone: final design, testbench, regression, submit"
+    },
+    {
+     "min": 15,
+     "type": "Activity",
+     "text": "Final quiz (FE-Q3)"
+    }
+   ],
+   "activities": [
+    "FE-Q3"
+   ],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 59"
+  },
+  {
+   "day": "D4",
+   "slot": "S3",
+   "start": "13:30",
+   "end": "15:00",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Timing follow-ups, remaining labs",
+   "lead": "Ilavenil",
+   "support": "Amudhan (whenever available)",
+   "segments": [
+    {
+     "min": 15,
+     "type": "Concept",
+     "text": "Recorded: timing closure recap and follow-up questions"
+    },
+    {
+     "min": 45,
+     "type": "Lab",
+     "text": "PD Lab 8: timing follow-up and remaining labs, self-paced"
+    },
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Final quiz and DRC treasure hunt (PD-Q3, PD-T1)"
+    }
+   ],
+   "activities": [
+    "PD-Q3",
+    "PD-T1"
+   ],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 53"
+  },
+  {
+   "day": "D4",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "FE",
+   "hall": "Hall-FE",
+   "title": "Close: role-play, showcase, review",
+   "lead": "Mano",
+   "support": "Amudhan, Ilavenil, Balaji",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Sign-off role-play, testbench review (FE-R1) in Hall-FE"
+    },
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Showcase game, both tracks (JOINT-G2) in Hall-CY (5 minutes to move)"
+    },
+    {
+     "min": 40,
+     "type": "Review",
+     "text": "Conclusion, questions, follow-ups"
+    }
+   ],
+   "activities": [
+    "FE-R1",
+    "JOINT-G2"
+   ],
+   "source": "Anchor_FE_Chip_Yathirai_v2.pptx slide 63"
+  },
+  {
+   "day": "D4",
+   "slot": "S4",
+   "start": "15:20",
+   "end": "17:00",
+   "stream": "PD",
+   "hall": "Hall-PD",
+   "title": "Close: role-play, then joint showcase and review",
+   "lead": "Mano or Amudhan, whenever available",
+   "support": "Amudhan, Ilavenil, Balaji",
+   "segments": [
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Sign-off role-play, layout and timing review (PD-R2) in Hall-PD"
+    },
+    {
+     "min": 30,
+     "type": "Activity",
+     "text": "Showcase game, both tracks (JOINT-G2) in Hall-CY (5 minutes to move)"
+    },
+    {
+     "min": 40,
+     "type": "Review",
+     "text": "Conclusion, questions, follow-ups"
+    }
+   ],
+   "activities": [
+    "PD-R2",
+    "JOINT-G2"
+   ],
+   "source": "Anchor_PD_Chip_Yathirai.pptx slide 61"
+  }
+ ]
+}
