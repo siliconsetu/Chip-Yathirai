@@ -1,0 +1,8 @@
+[workspace]
+name = "chipyatra_doorbell"
+environment = "chipyatra"
+environments = ["chipyatra"]
+
+[workspace.metadata]
+managed = false
+created_by = "chip-yathirai"

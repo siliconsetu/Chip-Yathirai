@@ -35,6 +35,7 @@ module tb_cpu8;
             for (k = 0; k < ((n == 0) ? 256 : n); k = k + 1) begin
                 {exp_carry, f3} = {1'b0, f1} + {1'b0, f2}; f1 = f2; f2 = f3;
             end
+            if ($test$plusargs("inject_failure") && n == 3) f2 = f2 ^ 8'h01;  // negative control
             run(n[7:0], 8'h09);
             if (!halted || illegal || outs != 1 || out_data !== f2 || carry !== exp_carry) begin
                 $display("FAIL iterations=%0d: out=%0d expected=%0d outs=%0d carry=%b/%b halted=%b illegal=%b cycles=%0d",
