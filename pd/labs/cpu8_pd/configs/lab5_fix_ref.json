@@ -1,0 +1,14 @@
+{
+  "DESIGN_NAME": "cpu8_core",
+  "VERILOG_FILES": "dir::../src/cpu8_core.v",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "PNR_SDC_FILE": "dir::../constraints/cpu8_core.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../constraints/cpu8_core.sdc",
+  "FP_CORE_UTIL": 60,
+  "PL_TARGET_DENSITY_PCT": 70,
+  "SYNTH_STRATEGY": "AREA 0",
+  "pdk::sky130A": {
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd"
+  }
+}

@@ -1,0 +1,99 @@
+
+################################################################
+### STAGE 1 Lint, synthesis, pre-layout timing   (1 of 8)   design: doorbell
+### 08:46:14  librelane --run-tag step_doorbell --to OpenROAD.STAPrePNR pilot_doorbell.json
+################################################################
+Traceback (most recent call last):
+  File "/home/manohar/ll/bin/librelane", line 8, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 1442, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 1363, in main
+    rv = self.invoke(ctx)
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 1226, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 794, in invoke
+    return callback(*args, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/flows/cli.py", line 560, in pdk_resolve_wrapper
+    return f(*args, pdk_root=pdk_root, pdk=pdk, scl=scl, pad=pad, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/__main__.py", line 479, in cli
+    run(ctx, **run_kwargs)
+    ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/__main__.py", line 148, in run
+    flow = TargetFlow(config_files, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/flows/sequential.py", line 112, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/flows/flow.py", line 365, in __init__
+    config, design_dir = Config.load(
+                         ~~~~~~~~~~~^
+        config_in=config,
+        ^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        design_dir=design_dir,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 584, in load
+    config_obj = Self.__load_dict(
+        mutable,
+    ...<9 lines>...
+        _load_pdk_configs=_load_pdk_configs,
+    )
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 702, in __load_dict
+    mutable, pdkpath, scl, pad = Self.__get_pdk_config(
+                                 ~~~~~~~~~~~~~~~~~~~~~^
+        pdk=pdk,
+        ^^^^^^^^
+    ...<4 lines>...
+        flow_pdk_vars=flow_pdk_vars,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 942, in __get_pdk_config
+    frozen, pdkpath, scl, pad = Config.__get_pdk_raw(pdk_root, pdk, scl, pad)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 873, in __get_pdk_raw
+    pdk_env = TclUtils._eval_env(
+        pdk_config,
+        open(pdk_config_path, encoding="utf8").read(),
+    )
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/common/tcl.py", line 61, in _eval_env
+    import tkinter
+ModuleNotFoundError: No module named 'tkinter'
+### END STAGE 1: exit code 1, took 1 s
+### Key metrics after stage 1:
+  last step folder: 76-misc-reportmanufacturability
+  design__instance__count      8565
+  design__instance__area       33344.5
+  design__core__area           33344.5
+  timing__setup__ws            1.9046800231681347
+  timing__hold__ws             0.10732781633890846
+  timing__setup__tns           0
+  clock__skew__worst_setup     0.26362501816602474
+  route__wirelength            8656
+  route__drc_errors            0
+  antenna__violating__nets     0
+  magic__drc_error__count      0
+  klayout__drc_error__count    0
+  design__lvs_error__count     0
+  power__total                 0.0006688853027299047
+  step folders so far (reports and logs inside):
+    66-checker-magicdrc
+    67-checker-klayoutdrc
+    68-magic-spiceextraction
+    69-checker-illegaloverlap
+    70-netgen-lvs
+    71-checker-lvs
+    72-checker-setupviolations
+    73-checker-holdviolations
+    74-checker-maxslewviolations
+    75-checker-maxcapviolations
+    76-misc-reportmanufacturability
+    77-klayout-opengui
+### Stage 1 FAILED. Send stepwise_doorbell.log to the PD thread.

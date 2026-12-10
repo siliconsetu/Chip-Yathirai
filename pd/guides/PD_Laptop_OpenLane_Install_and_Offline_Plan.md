@@ -15,6 +15,8 @@ OpenLane 2 is now maintained as **LibreLane**. It has the same flow and the same
 
 **Minimum laptop:** 4 cores, 8 GB RAM. 16 GB is recommended. Leave about 25 GB free on the C: drive (WSL stores everything there). That covers the LibreLane image (a 1.5 GB download, about 5 GB unpacked), the Sky130 PDK (about 2 to 3 GB), Docker Desktop (about 3 GB) and run folders (about 2 GB). The pilot will confirm it.
 
+**Python:** LibreLane 3.0.17 needs Python 3.10 to 3.13 for a ready-made install. On Python 3.14, install `python3-dev build-essential` first, or create the environment with uv and Python 3.12.
+
 **Smoke test:** `python3 -m librelane --dockerized --smoke-test`. It downloads Sky130 on first run and must pass before Day 0.
 
 ## 2. Timeline

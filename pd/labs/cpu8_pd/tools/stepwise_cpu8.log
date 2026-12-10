@@ -1,0 +1,72 @@
+
+################################################################
+### STAGE 1 Lint, synthesis, pre-layout timing   (1 of 8)   design: cpu8
+### 08:46:15  librelane --run-tag step_cpu8 --to OpenROAD.STAPrePNR ../configs/base.json
+################################################################
+Traceback (most recent call last):
+  File "/home/manohar/ll/bin/librelane", line 8, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 1442, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 1363, in main
+    rv = self.invoke(ctx)
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 1226, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/core.py", line 794, in invoke
+    return callback(*args, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/flows/cli.py", line 560, in pdk_resolve_wrapper
+    return f(*args, pdk_root=pdk_root, pdk=pdk, scl=scl, pad=pad, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/__main__.py", line 479, in cli
+    run(ctx, **run_kwargs)
+    ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/__main__.py", line 148, in run
+    flow = TargetFlow(config_files, **kwargs)
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/flows/sequential.py", line 112, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/flows/flow.py", line 365, in __init__
+    config, design_dir = Config.load(
+                         ~~~~~~~~~~~^
+        config_in=config,
+        ^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        design_dir=design_dir,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 584, in load
+    config_obj = Self.__load_dict(
+        mutable,
+    ...<9 lines>...
+        _load_pdk_configs=_load_pdk_configs,
+    )
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 702, in __load_dict
+    mutable, pdkpath, scl, pad = Self.__get_pdk_config(
+                                 ~~~~~~~~~~~~~~~~~~~~~^
+        pdk=pdk,
+        ^^^^^^^^
+    ...<4 lines>...
+        flow_pdk_vars=flow_pdk_vars,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 942, in __get_pdk_config
+    frozen, pdkpath, scl, pad = Config.__get_pdk_raw(pdk_root, pdk, scl, pad)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/config/config.py", line 873, in __get_pdk_raw
+    pdk_env = TclUtils._eval_env(
+        pdk_config,
+        open(pdk_config_path, encoding="utf8").read(),
+    )
+  File "/home/manohar/ll/lib/python3.14/site-packages/librelane/common/tcl.py", line 61, in _eval_env
+    import tkinter
+ModuleNotFoundError: No module named 'tkinter'
+### END STAGE 1: exit code 1, took 0 s
+### Key metrics after stage 1:
+  (no metrics yet)
+### Stage 1 FAILED. Send stepwise_cpu8.log to the PD thread.

@@ -11,8 +11,9 @@
 ## Part B: routing lab (Day 3 S2)
 1. **Read the routed baseline (20 min).** Find the total wirelength, the via count, the detailed-routing DRC count (it should be 0), and the post-route setup and hold WNS. Open the final GDS in KLayout and find metal 1 to metal 5.
 2. **Congested version (30 min).** Run `lab5_congested.json` (75% utilization, 90% density) with tag `l5_cong`.
-   - Does detailed routing finish? How many DRC violations are left? How long did it take compared with the baseline?
-3. **Fix (30 min).** Change at most two variables to bring it to 0 routing DRC with positive slack. Write down what you changed and why.
+   - It **fails** at clock tree synthesis with `[DPL-0036] Detailed placement failed`. Find that line in `runs/l5_cong/flow.log` and in the failing step folder.
+   - Why? At 75% utilization and 90% target density, there is no space left to legalize the clock buffers and timing-repair cells.
+3. **Fix (30 min).** Change at most two variables so the flow completes with 0 routing DRC and positive slack. Try lowering utilization and density in steps of 5. (A setting of 60% / 70% completes fully clean.) Write down what you changed and why.
 4. **Share (20 min).** Two pairs each present their fix in 2 minutes.
 
 | Run | Utilization/density | Wirelength | Vias | Route DRC | Setup WNS | Hold WNS | Runtime |

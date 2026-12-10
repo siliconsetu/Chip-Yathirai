@@ -25,6 +25,8 @@ The smoke test downloads the LibreLane image (several GB) and the Sky130 PDK, th
 
 Later sessions only need `source ~/ll/bin/activate`.
 
+**If pip fails with `Failed building wheel for lln-libparse` / `Python.h: No such file`:** your Ubuntu has Python 3.14, and the helper package only has ready-made builds up to 3.13. Run `sudo apt-get install -y python3-dev build-essential` and repeat the pip install. If that still fails, use Python 3.12 for LibreLane only: install uv (`curl -LsSf https://astral.sh/uv/install.sh | sh`), then `rm -rf ~/ll && uv venv --python 3.12 ~/ll && source ~/ll/bin/activate && uv pip install librelane==3.0.17`.
+
 ## 3. Get the lab pack
 Work in the Linux home folder, **not** `/mnt/c/...`, because the Windows drive is much slower.
 ```bash
@@ -36,12 +38,15 @@ cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs
 ## 4a. First: one Doorbell run and one CPU8 run, stage by stage
 Each run goes through 8 marked stages and **waits for Enter** after each one. After every stage the script prints the exit code, the time taken, the key numbers so far (cells, area, setup/hold slack, skew, wirelength, DRC, LVS) and the step folders that hold the reports. Type `q` and Enter to stop.
 ```bash
+# in Ubuntu: go to the folder FIRST (the container opens in the folder you start it from)
+cd ~/Chip-Yathirai/pd/labs/cpu8_pd/tools
 source ~/ll/bin/activate
 python3 -m librelane --dockerized
-# inside the container:
-cd ~/Chip-Yathirai/pd/labs/cpu8_pd/tools
-bash stepwise_pilot.sh doorbell      # Doorbell (Sky130 pilot config: pilot_doorbell.json)
-bash stepwise_pilot.sh cpu8          # CPU8 core (configs/base.json)
+```
+Inside the container, type one command at a time. Don't paste comments: the container shell treats `#` as text, and `~` doesn't point to your home there.
+```
+bash stepwise_pilot.sh doorbell
+bash stepwise_pilot.sh cpu8
 ```
 | Stage | What runs |
 |---|---|
@@ -58,10 +63,13 @@ The logs go to `tools/stepwise_doorbell.log` and `tools/stepwise_cpu8.log`, with
 
 ## 4b. Then: the full pilot (one command)
 ```bash
-source ~/ll/bin/activate
-python3 -m librelane --dockerized          # opens a shell inside the container, with your home mounted
-# now inside the container:
+# in Ubuntu:
 cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs
+source ~/ll/bin/activate
+python3 -m librelane --dockerized
+```
+Inside the container:
+```
 bash ../tools/run_pilot.sh 2>&1 | tee pilot_log.txt
 ```
 The script runs these 8 jobs and prints the time each one took:
@@ -80,10 +88,10 @@ The script runs these 8 jobs and prints the time each one took:
 Then it writes `pilot_results.csv` and `pilot_results.json`, plus `fe_lab7_depth.txt` (expected logic depth 15).
 
 ## 5. Look at two results by eye (5 minutes)
-Still inside the container, in `configs/`:
-```bash
-librelane --run-tag p_base --flow OpenInKLayout base.json    # final layout
-librelane --run-tag p_l3_dense --flow OpenInOpenROAD lab3_dense.json   # congestion map
+Inside the container, in `configs/` (from `tools/`, type `cd ../configs`), one line at a time:
+```
+librelane --run-tag p_base --flow OpenInKLayout base.json
+librelane --run-tag p_l3_dense --flow OpenInOpenROAD lab3_dense.json
 ```
 GUI windows open through WSLg on Windows 11. If no window appears, skip this step and tell us.
 
