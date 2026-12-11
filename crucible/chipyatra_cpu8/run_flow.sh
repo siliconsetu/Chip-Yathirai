@@ -35,10 +35,10 @@ run_sim() {
     echo "PASS CPU8 simulation (Fibonacci 0..14, illegal opcode) and negative control"
 }
 run_verify() {
-    ( cd $SRC && R verilator --binary --timing -Wno-fatal -Wno-lint --Mdir "$OLDPWD/03_verification/obj_lab8" --top-module tb_lab8 tb/common/cpu8_pkg.sv mentor/lab8/tb_lab8.sv rtl/*.v >/dev/null )
+    ( cd $SRC && R verilator --binary --timing --assert -Wno-fatal -Wno-lint --Mdir "$OLDPWD/03_verification/obj_lab8" --top-module tb_lab8 tb/common/cpu8_pkg.sv mentor/lab8/tb_lab8.sv rtl/*.v tb/common/cpu8_sva.sv >/dev/null )
     ( cd $SRC && "$OLDPWD/03_verification/obj_lab8/Vtb_lab8" ) | tee 03_verification/lab8.log
     grep -q 'LAB 8: ALL TESTS PASSED' 03_verification/lab8.log
-    echo "PASS CPU8 Lab 8 class-based testbench"
+    echo "PASS CPU8 Lab 8 class-based testbench (with assertions)"
 }
 run_uvm() {
     ( cd $SRC/mentor/uvm && COUNT=${COUNT:-100} bash run.sh ) | tee 03_verification/uvm.log

@@ -1,0 +1,15 @@
+VCD info: dumpfile tb_doorbell_top_lowpower.vcd opened for output.
+[TEST 1] PASS: AWAKE after reset
+[TEST 2] Press while awake...
+[TEST 2] PASS: counter incremented normally while awake
+[TEST 3] Waiting for idle timeout...
+[TEST 3] PASS: entered SLEEP state
+[TEST 3b] Gated clock toggles during 20-cycle sleep window: 0 (expect 0)
+[TEST 3b] PASS: gated clock is silent during sleep
+[TEST 4] Press while asleep (should wake the chip)...
+[TEST 4] PASS: chip woke up (sleep_led=0)
+[TEST 4b] A second press after wake should be counted...
+[TEST 4b] PASS: display=2 after wake + one counted press
+
+*** ALL LOW-POWER TESTS PASSED ***
+../../cy/labs/doorbell/02_testbenches/tb_doorbell_top_lowpower.v:144: $finish called at 1735000 (1ps)

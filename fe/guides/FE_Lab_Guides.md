@@ -64,6 +64,7 @@ Status key: ✅ the reference solution is built and tested · 🟡 the steps are
 * **Starter:** the full environment with the scoreboard compare and two covergroups removed. Students fill them in, then close the coverage holes.
 * **Exit check:** a coverage report is generated with `verilator_coverage`, and the target is 100%.
 * **Laptop setup:** z3 must be installed. Without it, constraints are skipped and the values come out wrong.
+* **Assertions add-on (Day 4 S1 concept, tested on 5.052):** `tb/common/cpu8_sva.sv` binds four properties to `cpu8_core` (one-cycle `out_valid`, HALT is sticky with no writes, illegal implies halted, FETCH moves on within 1 to 3 cycles). Add `--assert tb/common/cpu8_sva.sv` to the Lab 8 command. For the demo, change `illegal |-> halted` to `illegal |-> !halted` and the illegal test fires `a_illegal`. Crucible's `make verify` already includes it.
 
 ## FE capstone (Day 4 S3, 75 min) ⬜
 * **Brief:** add one instruction, for example `SUB A,B -> C` (0x0A) or `JMP a` (0x0B). Update the RTL, the reference model and the generator. Then run Lab 8, the Lab 9 regression and synthesis, and fill in the sign-off checklist with evidence.

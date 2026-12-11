@@ -8,6 +8,7 @@ One repository for all streams. Before the program, a release zip of this repo i
 | `hub/` | FE thread | Offline activity hub (`hub.py`, `static/`, `content/*.json`) |
 | `cy/` | CY thread | Common sessions: `decks/` (anchor and session decks), `labs/` (doorbell spec, RTL, testbenches, synthesis config), `guides/` (lab guides) |
 | `fe/` | FE thread | Front End: `decks/`, `labs/` (CPU8 RTL and testbenches), `guides/` |
+| `crucible/` | FE thread | Crucible pilot units (e.g. `chipyatra_doorbell`, which reads `cy/labs/doorbell` in place: keep those paths stable) |
 | `pd/` | PD thread | Physical Design: `decks/`, `labs/` (cpu8_pd configs, SDC), `guides/`, install plan |
 
 Rules

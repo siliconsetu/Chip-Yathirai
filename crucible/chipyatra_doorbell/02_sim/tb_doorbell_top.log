@@ -1,0 +1,11 @@
+VCD info: dumpfile tb_doorbell_top.vcd opened for output.
+[TEST 1] PASS: display shows 0 after reset
+[TEST 2] First visitor presses the button...
+[TEST 2] PASS: display shows 1 after first press
+[TEST 3] Eight more visitors arrive (count up to 9)...
+[TEST 3] PASS: display shows 9 after 9 total presses
+[TEST 4] 10th visitor arrives (counter should wrap to 0)...
+[TEST 4] PASS: display wraps back to 0 after 10th press
+
+*** ALL INTEGRATION TESTS PASSED ***
+../../cy/labs/doorbell/02_testbenches/tb_doorbell_top.v:129: $finish called at 2455000 (1ps)

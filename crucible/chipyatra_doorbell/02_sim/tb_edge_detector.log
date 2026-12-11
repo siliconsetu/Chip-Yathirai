@@ -1,0 +1,8 @@
+VCD info: dumpfile tb_edge_detector.vcd opened for output.
+[TEST 1] PASS: rising edge produced a one-cycle pulse (see pulse_count below)
+[TEST 2] PASS: rise_pulse=0 while signal held high
+[TEST 3] PASS: rise_pulse=0 on falling edge
+Total pulses observed during test: 1 (expected 1)
+
+*** ALL TESTS PASSED ***
+../../cy/labs/doorbell/02_testbenches/tb_edge_detector.v:103: $finish called at 75000 (1ps)

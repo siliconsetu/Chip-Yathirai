@@ -1,0 +1,9 @@
+VCD info: dumpfile tb_sleep_fsm.vcd opened for output.
+[TEST 1] PASS: AWAKE after reset
+[TEST 2] Waiting for idle timeout (no activity)...
+[TEST 2] PASS: entered SLEEP after idle timeout
+[TEST 3] Applying activity pulse...
+[TEST 3] PASS: woke up on activity
+
+*** ALL TESTS PASSED ***
+../../cy/labs/doorbell/02_testbenches/tb_sleep_fsm.v:77: $finish called at 235000 (1ps)

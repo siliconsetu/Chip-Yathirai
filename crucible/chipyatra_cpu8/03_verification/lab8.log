@@ -1,0 +1,9 @@
+PASS load_out     outs='{'h5a}
+PASS add_carry    outs='{'h2c}
+PASS loop         outs='{'h1, 'h2, 'h3}
+PASS illegal      outs='{}
+LAB 8: ALL TESTS PASSED
+- mentor/lab8/tb_lab8.sv:53: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.047 devel
+- Verilator: $finish at 2ns; walltime 0.001 s; speed 1.767 us/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 7 MB
