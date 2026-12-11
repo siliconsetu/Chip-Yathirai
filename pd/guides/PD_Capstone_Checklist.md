@@ -1,5 +1,5 @@
 # PD capstone: GDSII of the CPU8 core
-**Day 4 S1 and S2 (200 min). Submit by 12:30. Pairs.** Lead: Ilavenil. Support: Amudhan when available.
+**Day 4 S1 and S2 (200 min). Submit by 12:30. Pairs.** Lead: Day 4 mentor (Amudhan or another mentor). Support: Ilavenil.
 
 **Brief:** Produce a sign-off clean GDSII of `cpu8_core` on Sky130 at the **fastest clock period you can close**. The target is 8 ns or better (the pilot met 10 ns with +0.22 ns worst-corner slack and failed 4 ns by −2.32 ns). Defend your result in PD-R2 at 15:20.
 

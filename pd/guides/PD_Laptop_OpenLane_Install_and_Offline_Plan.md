@@ -49,6 +49,5 @@ The **CPU8 core** (`cpu8_core.v`, about 71 flip-flops and 215 gates) is hardened
 
 * Pin the LibreLane and PDK versions after the pilot.
 * Confirm the college laptop lab policy: are WSL2 and Docker allowed on lab machines?
-* Does the SCL 0.8 um mentor demo run on Bharath's own setup? (NDA, so it is not in the kit.)
 
 Sources: [LibreLane installation](https://librelane.readthedocs.io/en/latest/installation/index.html), [LibreLane Docker on Windows](https://librelane.readthedocs.io/en/latest/installation/docker_installation/installation_win.html), [LibreLane on GitHub](https://github.com/librelane/librelane).

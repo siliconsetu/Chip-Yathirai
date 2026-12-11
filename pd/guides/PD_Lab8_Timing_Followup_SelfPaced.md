@@ -1,5 +1,5 @@
 # PD Lab 8: Timing follow-up and remaining labs (self-paced)
-**Day 4 S3, 45 min, then the 17:00 follow-up hour. Individuals or pairs.** Support: Ilavenil, and Amudhan when available.
+**Day 4 S3, 45 min, then the 17:00 follow-up hour. Individuals or pairs.** Support: the Day 4 mentor and Ilavenil.
 
 **Goal:** Find the fastest clock your CPU8 core can meet on Sky130 after routing, then finish any lab you missed.
 
