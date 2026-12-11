@@ -1,0 +1,39 @@
+=== p_l7_resizer
+    ok
+    took 180 s
+=== p_sweep_9
+    ok
+    took 100 s
+=== p_sweep_8
+    ok
+    took 101 s
+=== p_sweep_7
+    ok
+    took 135 s
+=== p_sweep_6
+    ok
+    took 118 s
+=== Lab 3 global-routing overflow (base vs dense)
+--- p_base
+[INFO GRT-0101] Running extra iterations to remove overflow.
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+--- p_l3_dense3
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+16 runs -> pilot_results.csv, pilot_results.json
+p_base           78-klayout-opengui                 setupWS=0.22394531307679558 holdWS=0.10498469057916895 cells=1921 routeDRC=0 LVS=0
+p_l1_delay       12-openroad-staprepnr              setupWS=-1.1373740049487082 holdWS=0.008593404009392932 cells=350 routeDRC= LVS=
+p_l1_fast        12-openroad-staprepnr              setupWS=-3.2363896922894675 holdWS=0.004722250502070622 cells=303 routeDRC= LVS=
+p_l2_pins        21-openroad-generatepdn            setupWS=1.804489053700268 holdWS=0.004722250502070622 cells=439 routeDRC= LVS=
+p_l2_tight       21-openroad-generatepdn            setupWS=1.804489053700268 holdWS=0.004722250502070622 cells=378 routeDRC= LVS=
+p_l3_dense       38-openroad-opengui                setupWS=3.8148 holdWS=0.12617 cells=490 routeDRC= LVS=
+p_l3_dense2      36-openroad-stamidpnr-1            setupWS=3.8148 holdWS=0.12617 cells=490 routeDRC= LVS=
+p_l3_dense3      39-openroad-globalrouting          setupWS=3.83601 holdWS=0.314022 cells=582 routeDRC= LVS=
+p_l5_cong        34-openroad-detailedplacement      setupWS=3.76479 holdWS=0.167989 cells=415 routeDRC= LVS=
+p_l5_fix         76-misc-reportmanufacturability    setupWS=0.10777423702973588 holdWS=0.10751427830116776 cells=909 routeDRC=0 LVS=0
+p_l7_fast        76-misc-reportmanufacturability    setupWS=-2.32422798696909 holdWS=0.07283163167595165 cells=1838 routeDRC=0 LVS=0
+p_l7_resizer     77-misc-reportmanufacturability    setupWS=-2.228600922439928 holdWS=0.07398859512263468 cells=1814 routeDRC=0 LVS=0
+p_sweep_6        76-misc-reportmanufacturability    setupWS=-0.9020295876664877 holdWS=0.10508355594230792 cells=1882 routeDRC=0 LVS=0
+p_sweep_7        76-misc-reportmanufacturability    setupWS=-0.1979390041232574 holdWS=0.10493578525355107 cells=1907 routeDRC=0 LVS=0
+p_sweep_8        76-misc-reportmanufacturability    setupWS=-0.12031176395680833 holdWS=0.1048957062012286 cells=1915 routeDRC=0 LVS=0
+p_sweep_9        76-misc-reportmanufacturability    setupWS=-0.21471713903512069 holdWS=0.10481943387727972 cells=1921 routeDRC=0 LVS=0
+=== Send back: the lines above (or pilot2_log.txt)

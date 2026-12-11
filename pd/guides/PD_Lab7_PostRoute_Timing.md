@@ -10,7 +10,8 @@
    - `"RUN_POST_GRT_RESIZER_TIMING": true` (resize and buffer after global routing)
    - `"PL_RESIZER_SETUP_SLACK_MARGIN": 0.2`
    - `"PL_RESIZER_HOLD_SLACK_MARGIN": 0.1` (hold)
-   - If you still fail, relax `CLOCK_PERIOD` in 0.5 ns steps.
+   - The reference config with all three settings is `lab7_resizer_ref.json`.
+   - 4 ns is very hard to close on this core. If you still fail, jump to 8 ns and relax `CLOCK_PERIOD` in 0.5 ns steps from there.
 4. **Record (5 min).** Write down the best period you reached with positive slack in all corners.
 
 | Run | Period | Change | Setup WNS (worst corner) | Hold WNS (worst corner) |

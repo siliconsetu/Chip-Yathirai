@@ -1,7 +1,7 @@
 # PD capstone: GDSII of the CPU8 core
 **Day 4 S1 and S2 (200 min). Submit by 12:30. Pairs.** Lead: Day 4 mentor (Amudhan or another mentor). Support: Ilavenil.
 
-**Brief:** Produce a sign-off clean GDSII of `cpu8_core` on Sky130 at the **fastest clock period you can close**. The target is 8 ns or better (the pilot met 10 ns with +0.22 ns worst-corner slack and failed 4 ns by −2.32 ns). Defend your result in PD-R2 at 15:20.
+**Brief:** Produce a sign-off clean GDSII of `cpu8_core` on Sky130 at the **fastest clock period you can close**. The target is 8 ns or better. In the pilot, the base settings met 10 ns (+0.22 ns worst-corner slack) and missed 8 ns by about 0.12 ns, so you will need the Lab 7 resizer settings or a floor plan change to close 8 ns. Defend your result in PD-R2 at 15:20.
 
 ## Checklist (tick each one with evidence: report path and value)
 - [ ] `capstone.json` saved, with every change commented
