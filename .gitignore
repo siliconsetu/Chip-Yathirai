@@ -7,3 +7,9 @@ obj_dir/
 coverage.dat
 *.vcd
 runs/
+
+# pilot outputs (mentor only, keep out of the student repo)
+pilot_results.csv
+pilot_results.json
+pilot*_log.txt
+pilot*.out
