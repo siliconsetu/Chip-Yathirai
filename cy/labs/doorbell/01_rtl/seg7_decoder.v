@@ -1,49 +1,56 @@
-// =============================================================
-// Chip Yatra - seg7_decoder
-// Session 4 (RTL Design): Combinational logic example
-//
-// Concept:
-//   This is PURE COMBINATIONAL LOGIC - the output depends ONLY
-//   on the current input, with NO memory. It's a "lookup table":
-//   given a 4-bit BCD digit (0-9), output the 7 segment signals
-//   (a,b,c,d,e,f,g) needed to light up that digit on a common
-//   7-segment display.
-//
-// Segment bit order: seg_out = {g,f,e,d,c,b,a}
-// Active-HIGH: 1 = segment ON.
-//
-//      a
-//    -----
-//   |     |
-//  f|     |b
-//   |  g  |
-//    -----
-//   |     |
-//  e|     |c
-//   |     |
-//    -----
-//      d
-// =============================================================
+// Chip Yathirai doorbell: seg7_decoder, GATE-LEVEL version (Yosys netlist of the reference block).
+// This is the Lab 1 block. It is given as gates so the regression, the CY-T1 hunt and Lab 3 run,
+// without showing the Lab 1 answer. Write your own readable version in ../lab1_starter/seg7_decoder.v.
+// Same ports and behaviour as the reference; do not edit.
 
-module seg7_decoder (
-    input  wire [3:0] bcd_in,
-    output reg  [6:0] seg_out   // {g,f,e,d,c,b,a}
-);
-
-    always @(*) begin
-        case (bcd_in)
-            4'd0: seg_out = 7'b0111111; // 0
-            4'd1: seg_out = 7'b0000110; // 1
-            4'd2: seg_out = 7'b1011011; // 2
-            4'd3: seg_out = 7'b1001111; // 3
-            4'd4: seg_out = 7'b1100110; // 4
-            4'd5: seg_out = 7'b1101101; // 5
-            4'd6: seg_out = 7'b1111101; // 6
-            4'd7: seg_out = 7'b0000111; // 7
-            4'd8: seg_out = 7'b1111111; // 8
-            4'd9: seg_out = 7'b1101111; // 9
-            default: seg_out = 7'b0000000; // blank for invalid input
-        endcase
-    end
-
+module seg7_decoder(bcd_in, seg_out);
+  input [3:0] bcd_in;
+  wire [3:0] bcd_in;
+  output [6:0] seg_out;
+  wire [6:0] seg_out;
+  wire _0_;
+  wire _10_;
+  wire _11_;
+  wire _12_;
+  wire _13_;
+  wire _14_;
+  wire _15_;
+  wire _16_;
+  wire _17_;
+  wire _18_;
+  wire _1_;
+  wire _2_;
+  wire _3_;
+  wire _4_;
+  wire _5_;
+  wire _6_;
+  wire _7_;
+  wire _8_;
+  wire _9_;
+  assign _7_ = ~bcd_in[0];
+  assign _6_ = ~bcd_in[1];
+  assign _5_ = bcd_in[1] | bcd_in[2];
+  assign _4_ = ~(bcd_in[3] & _5_);
+  assign _3_ = ~(bcd_in[0] | bcd_in[1]);
+  assign _2_ = ~(bcd_in[3] | _3_);
+  assign _1_ = ~(bcd_in[0] & bcd_in[1]);
+  assign _0_ = _6_ & bcd_in[2];
+  assign _8_ = ~(bcd_in[2] & _1_);
+  assign _9_ = ~_8_;
+  assign _10_ = ~(_2_ & _8_);
+  assign seg_out[5] = _4_ & _10_;
+  assign _11_ = ~(bcd_in[0] | _0_);
+  assign seg_out[4] = _4_ & _11_;
+  assign _12_ = ~(_6_ | bcd_in[2]);
+  assign _13_ = ~(bcd_in[3] | _12_);
+  assign _14_ = ~(_7_ ^ _0_);
+  assign _15_ = ~(_13_ & _14_);
+  assign seg_out[3] = _4_ & _15_;
+  assign _16_ = ~(_7_ & _12_);
+  assign seg_out[2] = _4_ & _16_;
+  assign _17_ = ~(_2_ & _9_);
+  assign seg_out[1] = _4_ & _17_;
+  assign seg_out[0] = ~(_5_ ^ _2_);
+  assign _18_ = ~(_8_ & _13_);
+  assign seg_out[6] = _4_ & _18_;
 endmodule

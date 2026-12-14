@@ -2,13 +2,13 @@
 """Chip Yathirai activity hub: an offline quiz/game server for one hall.
 
 Run on a mentor laptop that is the hotspot (or on the hall's local wifi):
-    python3 hub.py --content content --port 8080 --pin 4321
+    python3 hub.py --port 8080 --pin 4321      (content: ./content, else ../mentor/hub/content)
 Students open http://<laptop-ip>:8080 on a phone or laptop.
 The facilitator opens http://<laptop-ip>:8080/host and enters the PIN.
 
 Only the Python standard library is used. Answer keys never leave the server.
 """
-import argparse, csv, io, json, os, random, socket, threading, time
+import argparse, csv, io, json, os, random, secrets, socket, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
@@ -33,6 +33,7 @@ class Hub:
         self.acts, self.state, self.subs, self.adjust = {}, {}, {}, {}
         self.override = {}            # aid -> {team: score}, set by the volunteer
         self._load_scoring()
+        self.questions = Questions(results_dir)
         for name in sorted(os.listdir(content_dir)):
             if not name.endswith(".json"):
                 continue
@@ -398,6 +399,121 @@ class Hub:
         return 200, {"ok": True, "state": st}
 
 
+class Questions:
+    """Expectations and questions board. Always on, separate from scored activities.
+
+    Students post from their own URL; the facilitator moderates on /qhost; /qboard
+    shows the visible rows live. Saved to results/_questions.json after every change.
+    """
+    KINDS = ("question", "expectation")
+
+    def __init__(self, results_dir):
+        self.path = os.path.join(results_dir, "_questions.json")
+        self.items, self.session, self.open = [], "Intro: expectations and questions", True
+        self.last_post = {}            # client ip -> time, to stop accidental double posts
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                d = json.load(f)
+            self.items = d.get("items", [])
+            self.session = d.get("session", self.session)
+            self.open = d.get("open", True)
+        except (OSError, ValueError):
+            pass
+
+    def _save(self):
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"items": self.items, "session": self.session, "open": self.open}, f, indent=1)
+        os.replace(tmp, self.path)
+
+    def post(self, body, ip, host=False):
+        """ip is the client address plus the browser's own device id, so students behind one NAT
+        address do not block each other."""
+        text = " ".join((body.get("text") or "").split())[:500]
+        if not text:
+            return 400, {"error": "Type your question first."}
+        kind = body.get("kind") if body.get("kind") in self.KINDS else "question"
+        if not host:
+            if not self.open:
+                return 409, {"error": "Questions are paused right now. Ask the facilitator."}
+            now = time.time()
+            if now - self.last_post.get(ip, 0) < 5:
+                return 429, {"error": "Please wait a few seconds before sending another."}
+            self.last_post[ip] = now
+        with LOCK:
+            if any(x["text"].lower() == text.lower() and time.time() - x["t"] < 60 for x in self.items):
+                return 409, {"error": "That was just posted already."}
+            item = {"n": len(self.items) + 1, "kind": kind, "text": text,
+                    "name": (body.get("name") or "").strip()[:40], "team": (body.get("team") or "").strip()[:40],
+                    "anon": bool(body.get("anon")), "oral": bool(host and body.get("oral")),
+                    "session": (body.get("session") or self.session)[:60], "t": time.time(),
+                    "status": "new", "hidden": False, "star": False, "key": secrets.token_hex(6)}
+            self.items.append(item)
+            self._save()
+        return 200, {"ok": True, "n": item["n"], "key": item["key"], "message": "Sent. It will appear on the board."}
+
+    def view(self, host=False, since=0):
+        rows = []
+        for x in self.items:
+            if x["n"] <= since or (x["hidden"] and not host):
+                continue
+            r = {k: x[k] for k in ("n", "kind", "text", "session", "t", "status", "star", "oral")}
+            r["who"] = "" if x["anon"] and not host else (x["name"] or x["team"])
+            if host:
+                r.update(name=x["name"], team=x["team"], anon=x["anon"], hidden=x["hidden"])
+            rows.append(r)
+        return {"session": self.session, "open": self.open, "count": len(self.items), "rows": rows}
+
+    def mine(self, keys):
+        """A student's own posts, looked up by the private keys their browser kept."""
+        keys = set(keys[:50])
+        return [{"n": x["n"], "kind": x["kind"], "text": x["text"], "status": x["status"]}
+                for x in self.items if x.get("key") in keys]
+
+    def action(self, body):
+        act = body.get("action")
+        with LOCK:
+            if act == "session":
+                self.session = (body.get("session") or "").strip()[:60] or self.session
+            elif act == "intake":
+                self.open = bool(body.get("open"))
+            elif act in ("answered", "new", "hide", "show", "star", "unstar", "edit"):
+                x = next((i for i in self.items if i["n"] == body.get("n")), None)
+                if not x:
+                    return 404, {"error": "no such question"}
+                if act in ("answered", "new"):
+                    x["status"] = act
+                elif act in ("hide", "show"):
+                    x["hidden"] = act == "hide"
+                elif act in ("star", "unstar"):
+                    x["star"] = act == "star"
+                else:
+                    t = " ".join((body.get("text") or "").split())[:500]
+                    if t:
+                        x["text"] = t
+            elif act == "clear":
+                self.items = []
+            else:
+                return 400, {"error": "unknown action"}
+            self._save()
+        return 200, {"ok": True}
+
+    def csv(self):
+        buf = io.StringIO(); w = csv.writer(buf)
+        w.writerow(["n", "time", "session", "kind", "name", "team", "anonymous", "asked_orally", "status",
+                    "hidden", "starred", "text"])
+        for x in self.items:
+            w.writerow([x["n"], time.strftime("%Y-%m-%d %H:%M", time.localtime(x["t"])), x["session"], x["kind"],
+                        safe(x["name"]), safe(x["team"]), x["anon"], x["oral"], x["status"], x["hidden"], x["star"],
+                        safe(x["text"])])
+        return buf.getvalue()
+
+
+def safe(v):
+    """Stop spreadsheet apps from running typed text as a formula."""
+    return "'" + v if v[:1] in ("=", "+", "-", "@") else v
+
+
 def spot_score(a, item, picks):
     """picks: [{"cell":[r,c]} or {"x":..,"y":..} (percent of image), optional "rule"}]."""
     ppl, ppr = a.get("points_per_error", 1), a.get("points_per_rule", 0)
@@ -470,8 +586,26 @@ def validate(a):
 
 class Handler(BaseHTTPRequestHandler):
     hub = None
+    behind_proxy = False          # trust X-Real-IP from nginx on the same machine
+    public_url = ""               # e.g. https://mepco.intranet.siliconsetu.in/
     def log_message(self, *a):
         pass
+
+    def client_ip(self):
+        ip = self.client_address[0]
+        if self.behind_proxy and ip in ("127.0.0.1", "::1"):
+            ip = (self.headers.get("X-Real-IP") or ip).strip()
+        return ip
+
+    def pin_ok(self, pin):
+        """Check a PIN. A wrong PIN costs the caller one second, which makes guessing a long PIN hopeless
+        without locking anyone out (a whole college can share one public address behind NAT)."""
+        if not pin:
+            return False
+        if secrets.compare_digest(str(pin).encode(), self.hub.pin.encode()):
+            return True
+        time.sleep(1)
+        return False
 
     def send(self, code, data, ctype="application/json"):
         body = data if isinstance(data, bytes) else (
@@ -488,7 +622,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path); parts = [x for x in u.path.split("/") if x]; h = self.hub
-        q = parse_qs(u.query); is_host = q.get("pin", [""])[0] == h.pin
+        q = parse_qs(u.query); is_host = self.pin_ok(q.get("pin", [""])[0])
         if not parts:
             return self.static("index.html")
         if parts == ["host"]:
@@ -497,6 +631,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.static("board.html")
         if parts == ["scores"]:
             return self.static("scores.html")
+        if parts == ["ask"]:
+            return self.static("index.html")
+        if parts == ["qboard"]:
+            return self.static("qboard.html")
+        if parts == ["qhost"]:
+            return self.static("qhost.html")
         if parts == ["qrcode.js"]:
             with open(os.path.join(HERE, "static", "qrcode.js"), "rb") as f:
                 return self.send(200, f.read(), "application/javascript")
@@ -510,6 +650,8 @@ class Handler(BaseHTTPRequestHandler):
                         return self.send(200, f.read(), ct)
         if parts[0] == "api":
             if parts[1:] == ["info"]:
+                if self.public_url:
+                    return self.send(200, {"urls": [self.public_url]})
                 return self.send(200, {"urls": [f"http://{ip}:{self.server.server_port}/" for ip in local_ips()]})
             if parts[1:] == ["standings"]:
                 return self.send(200, h.standings(host=is_host))
@@ -517,6 +659,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, h.standings_csv(), "text/csv")
             if parts[1:] == ["myteam"]:
                 return self.send(200, h.my_team(q.get("team", [""])[0]))
+            if parts[1:] == ["questions"]:
+                try:
+                    since = int(q.get("since", ["0"])[0])
+                except ValueError:
+                    since = 0
+                return self.send(200, h.questions.view(host=is_host, since=since))
+            if parts[1:] == ["questions", "mine"]:
+                return self.send(200, h.questions.mine(q.get("keys", [""])[0].split(",")))
+            if parts[1:] == ["questions.csv"] and is_host:
+                return self.send(200, h.questions.csv(), "text/csv")
             if parts[1:] == ["activities"]:
                 return self.send(200, h.listing())
             if len(parts) == 3 and parts[2] in h.acts:
@@ -542,15 +694,24 @@ class Handler(BaseHTTPRequestHandler):
             if parts[1] == "submit":
                 return self.send(*h.submit(parts[2], body))
             if parts[1] == "host":
-                if body.get("pin") != h.pin:
+                if not self.pin_ok(body.get("pin")):
                     return self.send(403, {"error": "wrong PIN"})
                 return self.send(*h.host_action(parts[2], body))
         if parts == ["api", "scores"]:
-            if body.get("pin") != h.pin:
+            if not self.pin_ok(body.get("pin")):
                 return self.send(403, {"error": "wrong PIN"})
             return self.send(*h.score_action(body))
+        if parts == ["api", "ask"]:
+            host = self.pin_ok(body.get("pin"))
+            dev = str(body.get("dev") or "")[:40]
+            return self.send(*h.questions.post(body, f"{self.client_ip()}|{dev}", host=host))
+        if parts == ["api", "questions"]:
+            if not self.pin_ok(body.get("pin")):
+                return self.send(403, {"error": "wrong PIN"})
+            return self.send(*h.questions.action(body))
         if parts == ["api", "login"]:
-            return self.send(200 if body.get("pin") == h.pin else 403, {"ok": body.get("pin") == h.pin})
+            ok = self.pin_ok(body.get("pin"))
+            return self.send(200 if ok else 403, {"ok": ok})
         self.send(404, {"error": "not found"})
 
 
@@ -570,13 +731,22 @@ def local_ips():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--content", default=os.path.join(HERE, "content"), help="folder of activity JSON files")
+    # Answer keys live in the repo's mentor/hub/content/; a hub package may still ship content/ next to hub.py.
+    default_content = os.path.join(HERE, "content")
+    if not os.path.isdir(default_content):
+        default_content = os.path.join(HERE, "..", "mentor", "hub", "content")
+    ap.add_argument("--content", default=default_content, help="folder of activity JSON files")
     ap.add_argument("--only", default="", help="comma list of streams or hall names to load, e.g. FE")
     ap.add_argument("--results", default=os.path.join(HERE, "results"))
     ap.add_argument("--port", type=int, default=8080)
-    ap.add_argument("--pin", default="4321", help="facilitator PIN")
+    ap.add_argument("--bind", default="0.0.0.0", help="address to listen on; use 127.0.0.1 behind nginx")
+    ap.add_argument("--public-url", default="", help="address students use, e.g. https://mepco.intranet.siliconsetu.in/")
+    ap.add_argument("--behind-proxy", action="store_true", help="trust X-Real-IP from a local reverse proxy")
+    ap.add_argument("--pin", default=os.environ.get("HUB_PIN", "4321"), help="facilitator PIN (or set HUB_PIN)")
     ap.add_argument("--check", action="store_true", help="validate content and exit")
     a = ap.parse_args()
+    if not os.path.isdir(a.content):
+        raise SystemExit(f"Activity folder not found: {a.content}. The activity files are in the mentor copy (mentor/hub/content/); pass --content <folder>.")
     hub = Hub(a.content, a.results, a.pin)
     if a.only:
         keep = {x.strip().lower() for x in a.only.split(",")}
@@ -585,13 +755,20 @@ def main():
             hub.acts.pop(aid)
     if a.check:
         print(f"OK: {len(hub.acts)} activities:", ", ".join(hub.acts)); return
-    Handler.hub = hub
-    srv = ThreadingHTTPServer(("0.0.0.0", a.port), Handler)
-    print(f"Activity hub: {len(hub.acts)} activities loaded")
-    for ip in local_ips():
+    Handler.hub, Handler.behind_proxy = hub, a.behind_proxy
+    Handler.public_url = (a.public_url.rstrip("/") + "/") if a.public_url else ""
+    srv = ThreadingHTTPServer((a.bind, a.port), Handler)
+    srv.daemon_threads = True
+    print(f"Activity hub: {len(hub.acts)} activities loaded, listening on {a.bind}:{a.port}", flush=True)
+    if Handler.public_url:
+        u = Handler.public_url
+        print(f"  Students: {u}   Facilitator: {u}host   Board: {u}board   Questions: {u}qboard, {u}qhost, {u}ask",
+              flush=True)
+    for ip in ([] if Handler.public_url else local_ips()):
         print(f"  Students:     http://{ip}:{a.port}/")
         print(f"  Facilitator:  http://{ip}:{a.port}/host   (PIN {a.pin})")
         print(f"  Big screen:   http://{ip}:{a.port}/board")
+        print(f"  Questions:    http://{ip}:{a.port}/qboard  (board)   /qhost  (facilitator)   /ask  (students)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

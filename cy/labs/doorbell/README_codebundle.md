@@ -9,7 +9,7 @@ self-checking plain Verilog (compatible with Icarus Verilog on EDA Cloud
 
 | Folder | Session | Contents |
 |---|---|---|
-| 01_rtl/ | 4, 6 | All Verilog source modules (debouncer, edge detector, BCD counter, 7-seg decoder, blink pulse, sleep FSM, top-level integrations) |
+| 01_rtl/ | 4, 6 | All Verilog source modules (debouncer, edge detector, BCD counter, 7-seg decoder, blink pulse, sleep FSM, top-level integrations). bcd_counter.v and seg7_decoder.v are gate-level netlists here, because students write them in Lab 1 |
 | 02_testbenches/ | 5, 6 | Self-checking Verilog testbenches for every module + full integration |
 | 03_synthesis_physical_design/ | 8 | OpenLane config for Sky130, trade-off worksheet |
 | 04_fpga_cmoda7/ | 9 | FPGA wrapper, XDC constraints, Vivado batch-mode TCL scripts for the Digilent Cmod A7-35T |

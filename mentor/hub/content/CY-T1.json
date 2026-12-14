@@ -1,0 +1,31 @@
+{
+  "id": "CY-T1",
+  "title": "Install and Discover",
+  "type": "hunt",
+  "stream": "CY",
+  "hall": "Hall-CY",
+  "status_note": "Sample folder ready in cy/labs/hunt_sample (README.txt, run_sim.sh, crucible_check.sh, sample.gds); copy it to each laptop with the lab kit.",
+  "instructions": "One entry per group. Each clue checks one tool on your laptops. Type the code word it gives you to unlock the next clue.",
+  "stages": [
+    {
+      "clue": "Open the sample design folder (cy/labs/hunt_sample in the lab kit) on your free-tools laptop and read README.txt. The code word is on its last line.",
+      "token": "SETU-01"
+    },
+    {
+      "clue": "In the same folder, run  sh run_sim.sh  (Icarus simulates the doorbell chip). When it passes, it prints the next code word.",
+      "token": "BELL-22"
+    },
+    {
+      "clue": "Open the waveform: gtkwave tb_doorbell_top.vcd. Inside dut, find the signal that pulses once for each button press. Its name is the code word.",
+      "token": "press_pulse"
+    },
+    {
+      "clue": "On your licensed laptop, open the Crucible terminal, go to the sample design folder and run  sh crucible_check.sh. It prints the code word.",
+      "token": "CRUCIBLE-47"
+    },
+    {
+      "clue": "Open sample.gds in KLayout. The code word is the top cell's name.",
+      "token": "DOORBELL_TOP"
+    }
+  ]
+}

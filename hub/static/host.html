@@ -3,7 +3,7 @@
 <style>body{font:17px/1.4 system-ui,sans-serif;margin:0;background:#eef1f7;color:#14213d}main{max-width:960px;margin:0 auto;padding:12px}
 .card{background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}button{font:inherit;padding:6px 12px;margin:2px;border-radius:8px;border:0;background:#f5b700;cursor:pointer}
 button.alt{background:#e4e9f2}.open{color:#1b7f3b;font-weight:700}.closed{color:#888}input{font:inherit;padding:6px}table{width:100%;border-collapse:collapse}td{padding:4px;border-bottom:1px solid #eee}</style></head>
-<body><main><h2>Facilitator</h2><p>Answer keys stay on this laptop. Do not project this page; project <code>/board</code> instead. Review or edit team totals on <a href="/scores">/scores</a>.</p><div id="app"><label>PIN <input id="pin" type="password"></label> <button id="go">Enter</button></div></main>
+<body><main><h2>Facilitator</h2><p>Answer keys stay on this laptop. Do not project this page; project <code>/board</code> instead. Review or edit team totals on <a href="/scores">/scores</a>. Expectations and questions: moderate on <a href="/qhost">/qhost</a>, project <a href="/qboard">/qboard</a>.</p><div id="app"><label>PIN <input id="pin" type="password"></label> <button id="go">Enter</button></div></main>
 <script>
 const $=s=>document.querySelector(s);let pin='';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

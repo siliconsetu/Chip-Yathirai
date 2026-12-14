@@ -13,3 +13,11 @@ pilot_results.csv
 pilot_results.json
 pilot*_log.txt
 pilot*.out
+
+# Lab 6 broken run outputs (made on a LibreLane laptop; key is mentor only)
+broken_drc_lvs/
+broken_drc_lvs_KEY/
+broken_drc_lvs_work/
+obj_hunt/
+hunt.out
+*.out

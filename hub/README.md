@@ -14,6 +14,7 @@ An offline quiz and game server for one hall, with no printables. It runs on one
 3. The hub prints three addresses:
    * **Students:** `http://<ip>:8080/`. Share it from the anchor-deck slide, or show it as a QR code.
    * **Facilitator:** `http://<ip>:8080/host`. Use it on the volunteer's own screen and never project it. It opens and closes activities, moves the quiz-off forward, shows or hides scores on the board, adjusts points, and downloads a CSV of the scores.
+   * **Questions:** `/qboard` on the board laptop and `/qhost` for the facilitator. See *Expectations and questions* below.
    * **Big screen:** `http://<ip>:8080/board`. Project this one. It shows the student join address in large type with a QR code, the live scoreboard and the current quiz-off question, and never shows answers. If you open it as localhost, it picks the hotspot or LAN address automatically (Windows hotspot is 192.168.137.1). Opening it with the laptop IP shows exactly that address.
 4. Results are saved to `results/<id>.json` after every submission, so a crash or restart loses nothing.
 
@@ -27,7 +28,29 @@ Check your content files before the day with `python3 hub.py --check`.
 
 On Windows, allow Python through the firewall when it asks, choosing private networks.
 
+## Run it on a server behind nginx
+
+See `deploy/INSTALL.md` in the VPS package. In short: `python3 hub.py --bind 127.0.0.1 --port 8090 --behind-proxy --public-url https://mepco.intranet.siliconsetu.in/`, with the PIN in the `HUB_PIN` environment variable. `--public-url` makes the board QR codes point at the public address.
+
+## Expectations and questions (always on)
+
+This module is not an activity and needs no content file. It is on whenever the hub runs, in every hall.
+
+* **Students** open their usual address and use the **Expectations and questions** card under the activity list, or go straight to `http://<ip>:8080/ask`. They choose *A question* or *An expectation*, type, and send. They can hide their name on the screen (the facilitator still sees it). Their own sent items and whether each has been answered show under the form.
+* **Board laptop:** project `http://<ip>:8080/qboard`. Each new entry appears as a new row within two seconds, newest at the top, with a QR code for `/ask`. Answered rows are dimmed and pinned rows stay on top. Options: `/qboard?order=old` (oldest first), `/qboard?only=session` (only the current session), `/qboard?kind=question` or `?kind=expectation`.
+* **Facilitator:** open `http://<ip>:8080/qhost` with the PIN (also linked from `/host`). From there you can:
+  * set the **session label** (for example *Intro: expectations and questions*, *Day 1 S2*). Each new entry is tagged with it, so questions from the intro, concept sessions and labs stay separate;
+  * **add a question asked aloud** so oral questions sit on the same board;
+  * mark entries **Answered**, **Pin to top**, **Hide from board** (for duplicates or off-topic posts) or **Edit** (fix typos);
+  * **Pause** intake, **Download CSV**, or **Clear all** (download the CSV first).
+
+Suggested use for the 10-minute intro: set the label to *Intro: expectations and questions*, project `/qboard`, and let students either speak (the volunteer types it in with *Add a question asked aloud*) or send from their phones. Before each concept session, change the label; the board keeps running.
+
+Everything is saved to `results/_questions.json` after each change, so a restart loses nothing. A device can send one entry every 5 seconds, and a repeat of the same text within a minute is refused.
+
 ## Content format: one JSON file per activity in `content/`
+
+**Where the content lives in the repo:** the activity files hold the answer keys, so they are in `mentor/hub/content/` (mentor copy only). `hub.py` uses `content/` next to it if that folder exists (the hub laptop and VPS packages), and otherwise `../mentor/hub/content/`. Paths below that say `content/` mean that folder.
 
 Fields that every activity has:
 
@@ -117,6 +140,6 @@ Teams add buffers to each sink and can resubmit as often as they like. The serve
 
 ## Files
 * `hub.py`: the server. It uses only the Python standard library.
-* `static/`: the student, facilitator and board pages.
-* `content/`: activity JSON files. Some are drafts marked DRAFT, and one is an example: `EXAMPLE-clocktree.json.example`.
+* `static/`: the student, facilitator and board pages, plus `qboard.html` and `qhost.html` for expectations and questions.
+* `content/` (in the repo: `mentor/hub/content/`): activity JSON files. Some are drafts marked DRAFT, and one is an example: `EXAMPLE-clocktree.json.example`.
 * `results/`: created on first run. Copy it off the laptop after each day.

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions (facilitator)</title>
+<style>body{font:17px/1.4 system-ui,sans-serif;margin:0;background:#eef1f7;color:#14213d}main{max-width:960px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}button{font:inherit;padding:6px 12px;margin:2px;border-radius:8px;border:0;background:#f5b700;cursor:pointer}
+button.alt{background:#e4e9f2}input,select,textarea{font:inherit;padding:6px;border:1px solid #c8d0e0;border-radius:6px}.muted{color:#5b6782;font-size:14px}
+.q{border-bottom:1px solid #eee;padding:8px 0}.q.hid{opacity:.45}.q.star{background:#fff4cc}.tag{font-size:12px;border-radius:6px;padding:1px 6px;background:#e4e9f2;margin-right:4px}
+.tag.expectation{background:#d8efff}.tag.answered{background:#d6f0dd;color:#1b7f3b}.on{color:#1b7f3b;font-weight:700}.off{color:#b3261e;font-weight:700}</style></head>
+<body><main><h2>Expectations and questions: facilitator</h2>
+<p class="muted">Use on your own screen. Project <a href="/qboard" target="_blank">/qboard</a> on the board laptop. Students send from their URL (or <code>/ask</code>). Back to <a href="/host">/host</a>.</p>
+<div id="login"><label>PIN <input id="pin" type="password"></label> <button id="go">Enter</button></div>
+<div id="app" hidden>
+ <div class="card"><b>Now:</b> <span id="sess"></span> · intake <span id="intake"></span> <button class="alt" id="tog"></button><br>
+  <label>Session label <input id="sl" list="presets" size="34" placeholder="e.g. Day 1 S2: RTL concept"></label> <button id="setS">Set</button>
+  <datalist id="presets"><option>Intro: expectations and questions</option><option>Day 0: laptop setup</option><option>Day 1 S1</option><option>Day 1 S2</option><option>Day 1 S3</option><option>Day 1 S4</option><option>Day 2 S1</option><option>Day 2 S2</option><option>Day 2 S3</option><option>Day 2 S4</option><option>Day 3 S1</option><option>Day 3 S2</option><option>Day 3 S3</option><option>Day 3 S4</option><option>Day 4</option><option>Open floor</option></datalist>
+  <p class="muted" style="margin:4px 0 0">New questions are tagged with this label, so you can filter by session later.</p></div>
+ <div class="card"><b>Add a question asked aloud</b><br><textarea id="ot" rows="2" style="width:100%" maxlength="500"></textarea>
+  <select id="ok"><option value="question">Question</option><option value="expectation">Expectation</option></select> <input id="on" placeholder="Name (optional)" size="16"> <button id="oadd">Add to board</button> <span id="om" class="muted"></span></div>
+ <div class="card"><label>Show <select id="flt"><option value="all">All</option><option value="sess">This session</option><option value="open">Not answered yet</option><option value="hid">Hidden only</option></select></label>
+  <button class="alt" id="csv">Download CSV</button> <button class="alt" id="clr">Clear all</button> <span id="cnt" class="muted"></span>
+  <div id="list"></div></div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);let pin='',busy=false;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});return r.json()}
+const act=async(action,extra)=>{await api('/api/questions',{pin,action,...extra});draw()};
+$('#go').onclick=async()=>{pin=$('#pin').value;const r=await api('/api/login',{pin});if(!r.ok)return alert('Wrong PIN');$('#login').hidden=true;$('#app').hidden=false;draw();setInterval(()=>{if(!busy)draw()},3000)};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#setS').onclick=()=>{if($('#sl').value.trim())act('session',{session:$('#sl').value.trim()}).then(()=>$('#sl').value='')};
+$('#oadd').onclick=async()=>{const text=$('#ot').value.trim();if(!text)return;const r=await api('/api/ask',{pin,oral:true,text,kind:$('#ok').value,name:$('#on').value});
+ $('#om').textContent=r.error||'Added.';if(r.ok){$('#ot').value='';$('#on').value=''}draw()};
+$('#csv').onclick=()=>location.href='/api/questions.csv?pin='+encodeURIComponent(pin);
+$('#clr').onclick=()=>{if(confirm('Delete every question? Download the CSV first.')&&confirm('Really delete all?'))act('clear')};
+$('#flt').onchange=()=>draw();
+let D=null;$('#tog').onclick=()=>act('intake',{open:!D.open});
+function edit(n,old){const t=prompt('Edit the text (fix typos, remove names):',old);if(t)act('edit',{n,text:t})}
+async function draw(){D=await api('/api/questions?pin='+encodeURIComponent(pin));
+ $('#sess').textContent=D.session;$('#intake').innerHTML=D.open?'<span class="on">open</span>':'<span class="off">paused</span>';$('#tog').textContent=D.open?'Pause':'Open';
+ let rows=D.rows.slice().reverse();const f=$('#flt').value;
+ if(f==='sess')rows=rows.filter(r=>r.session===D.session);if(f==='open')rows=rows.filter(r=>r.status!=='answered'&&!r.hidden);if(f==='hid')rows=rows.filter(r=>r.hidden);
+ const un=D.rows.filter(r=>r.status!=='answered'&&!r.hidden).length;$('#cnt').textContent=`${D.count} total · ${un} waiting`;
+ $('#list').innerHTML=rows.map(r=>`<div class="q ${r.hidden?'hid':''} ${r.star?'star':''}"><b>#${r.n}</b> <span class="tag ${r.kind}">${r.kind}</span>${r.status==='answered'?'<span class="tag answered">answered</span>':''}${r.oral?'<span class="tag">aloud</span>':''}${r.hidden?'<span class="tag">hidden from board</span>':''}
+  ${esc(r.text)}<div class="muted">${esc(r.name||'')}${r.team?' · '+esc(r.team):''}${r.anon?' (asked to stay anonymous)':''} · ${esc(r.session)} · ${new Date(r.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>
+  <button onclick="act('${r.status==='answered'?'new':'answered'}',{n:${r.n}})">${r.status==='answered'?'Reopen':'Answered'}</button>
+  <button class="alt" onclick="act('${r.star?'unstar':'star'}',{n:${r.n}})">${r.star?'Unpin':'Pin to top'}</button>
+  <button class="alt" onclick="act('${r.hidden?'show':'hide'}',{n:${r.n}})">${r.hidden?'Show on board':'Hide from board'}</button>
+  <button class="alt" data-n="${r.n}" class="ed">Edit</button></div>`).join('')||'<p class="muted">Nothing here yet.</p>';
+ document.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{const r=D.rows.find(x=>x.n==b.dataset.n);busy=true;edit(r.n,r.text);busy=false})}
+</script></body></html>

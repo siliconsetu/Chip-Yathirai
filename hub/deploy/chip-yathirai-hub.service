@@ -1,0 +1,28 @@
+[Unit]
+Description=Chip Yathirai activity hub (mepco.intranet.siliconsetu.in)
+After=network.target
+
+[Service]
+Type=simple
+User=cyhub
+Group=cyhub
+WorkingDirectory=/opt/chip-yathirai-hub
+EnvironmentFile=/etc/chip-yathirai-hub.env
+ExecStart=/usr/bin/python3 /opt/chip-yathirai-hub/hub.py \
+    --bind 127.0.0.1 --port 8090 --behind-proxy \
+    --public-url ${HUB_PUBLIC_URL} \
+    --content /opt/chip-yathirai-hub/content \
+    --results /var/lib/chip-yathirai-hub/results \
+    --only ${HUB_ONLY}
+Restart=on-failure
+RestartSec=2
+
+# Hardening: the hub only needs to read its code and write its results folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/chip-yathirai-hub
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,43 @@
+{
+ "id": "FE-T1",
+ "title": "Bug treasure hunt",
+ "type": "hunt",
+ "stream": "FE",
+ "hall": "Hall-FE",
+ "instructions": "Open fe/labs/bughunt on one laptop per team. Run  sh run_hunt.sh , fix the bug the clue points to, run again, and type the code word it prints.",
+ "stages": [
+  {
+   "clue": "Start in pc.v: after reset the CPU does not start at the first instruction.",
+   "token": "RESET-11"
+  },
+  {
+   "clue": "Next, decode.v: a program that is only HALT ends as 'illegal'. Check the opcode table.",
+   "token": "HALT-22"
+  },
+  {
+   "clue": "Still in decode.v: an unknown opcode is not trapped. Lint the file and read the warnings.",
+   "token": "LATCH-33"
+  },
+  {
+   "clue": "Now cpu8_core.v: OUT prints a number, but not the one stored in memory.",
+   "token": "OUTPUT-44"
+  },
+  {
+   "clue": "Still in cpu8_core.v: STA writes the wrong register to memory.",
+   "token": "STORE-55"
+  },
+  {
+   "clue": "Over to alu.v: 200 + 100 should overflow and set the carry flag.",
+   "token": "CARRY-66"
+  },
+  {
+   "clue": "Back to pc.v: JMPDNZ jumps when it should fall through.",
+   "token": "JUMP-77"
+  },
+  {
+   "clue": "Last one, alu.v: a loop of 3 runs far more than 3 times.",
+   "token": "LOOP-88"
+  }
+ ],
+ "status_note": "Files ready in fe/labs/bughunt (8 bugs in pc.v, decode.v, alu.v, cpu8_core.v). Answers: mentor/fe/bughunt/ANSWERS.md."
+}

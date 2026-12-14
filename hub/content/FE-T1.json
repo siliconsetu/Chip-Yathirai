@@ -1,9 +1,0 @@
-{
-  "id": "FE-T1", "title": "Bug treasure hunt", "type": "hunt", "stream": "FE", "hall": "Hall-FE",
-  "instructions": "Fix the bug the clue points to, run the test, and type the token it prints.",
-  "stages": [
-    {"clue": "Start in alu.v: the subtract result is one too big. (DRAFT)", "token": "ALPHA-17"},
-    {"clue": "Next: pc.v never wraps after the last address.", "token": "BRAVO-42"},
-    {"clue": "Next: a latch hides in decode.v.", "token": "CHARLIE-08"}
-  ]
-}

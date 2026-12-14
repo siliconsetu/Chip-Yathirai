@@ -9,6 +9,8 @@
    - `*-netgen-lvs/`: is it "Circuits match uniquely"?
    - antenna report (`*-openroad-checkantennas/`): how many violations?
 2. **Broken run from the mentor (30 min).** Copy `broken_drc_lvs/` from the USB or the hub laptop. It is a run with planted problems.
+   - Open the layout: `klayout cpu8_core_broken.gds`. Load the markers with Tools > Marker Browser > File > Open > `klayout_drc.lyrdb`.
+   - The Magic DRC counts are in `magic_drc_report.txt`; the LVS result is in `lvs_report.txt`.
    - Open the DRC markers in KLayout. Name the rule class of each one: width, spacing, enclosure, density or antenna.
    - Read the LVS report. Find the mismatch: is it a short, an open, a missing device or a port mismatch?
    - For each problem, write the fix and the config change or flow step that would prevent it.

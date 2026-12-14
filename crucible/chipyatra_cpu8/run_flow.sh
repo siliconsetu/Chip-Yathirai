@@ -21,6 +21,11 @@ run_synth() {
 }
 NAME=CPU8; TOP=cpu8_core; PERIOD_PS=10000
 SRC=../../fe/labs/cpu8
+# Reference benches live in the mentor folder. Without it (student copy), verify uses the Lab 8 starter
+# and the uvm stage uses the Lab 9 starter.
+MENTOR=../../mentor/fe/cpu8
+if [ -f "$MENTOR/lab8/tb_lab8.sv" ]; then LAB8_TB="$(cd "$MENTOR/lab8" && pwd)/tb_lab8.sv"; else LAB8_TB=starter/lab8/tb_lab8.sv; fi
+if [ -f "$MENTOR/uvm/run.sh" ]; then UVM_DIR="$MENTOR/uvm"; else UVM_DIR="$SRC/starter/lab9"; fi
 RTL_FILES="$SRC/rtl/cpu8_core.v"
 run_lint() {
     R verilator --lint-only -Wall --top-module cpu8_top $SRC/rtl/*.v |& tee 00_lint/lint_report.txt
@@ -35,13 +40,13 @@ run_sim() {
     echo "PASS CPU8 simulation (Fibonacci 0..14, illegal opcode) and negative control"
 }
 run_verify() {
-    ( cd $SRC && R verilator --binary --timing --assert -Wno-fatal -Wno-lint --Mdir "$OLDPWD/03_verification/obj_lab8" --top-module tb_lab8 tb/common/cpu8_pkg.sv mentor/lab8/tb_lab8.sv rtl/*.v tb/common/cpu8_sva.sv >/dev/null )
+    ( cd $SRC && R verilator --binary --timing --assert -Wno-fatal -Wno-lint --Mdir "$OLDPWD/03_verification/obj_lab8" --top-module tb_lab8 tb/common/cpu8_pkg.sv "$LAB8_TB" rtl/*.v tb/common/cpu8_sva.sv >/dev/null )
     ( cd $SRC && "$OLDPWD/03_verification/obj_lab8/Vtb_lab8" ) | tee 03_verification/lab8.log
     grep -q 'LAB 8: ALL TESTS PASSED' 03_verification/lab8.log
     echo "PASS CPU8 Lab 8 class-based testbench (with assertions)"
 }
 run_uvm() {
-    ( cd $SRC/mentor/uvm && COUNT=${COUNT:-100} bash run.sh ) | tee 03_verification/uvm.log
+    ( cd "$UVM_DIR" && COUNT=${COUNT:-100} bash run.sh ) | tee 03_verification/uvm.log
     grep -q 'CPU8 UVM TEST PASSED' 03_verification/uvm.log
     echo "PASS CPU8 UVM regression"
 }

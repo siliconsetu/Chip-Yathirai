@@ -13,7 +13,7 @@ DRAFT, 8 Dec 2026. These labs run on student laptops with LibreLane, the current
 | `configs/base.json` | Baseline: 10 ns clock, 40% utilization, 50% density |
 | `configs/lab*.json` | One change per lab variant |
 | `../../guides/` | Student lab guides, Labs 1 to 8, capstone checklist, assignments |
-| (mentor notes) | Kept outside the repo; mentors get them separately |
+| (mentor material) | `mentor/pd/` at the repo root: pilot and Lab 6 tools, the Lab 5 fix config, pilot steps. Not in the student copy. |
 
 ## Start every lab the same way
 ```bash
