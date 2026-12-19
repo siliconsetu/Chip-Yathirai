@@ -1,0 +1,25 @@
+# Chip Yathirai doorbell: stimulus file for tb3_file_input.v and tb4_all.v
+# One command per line:   OP  CYCLES  EXP_DIGIT  EXP_SLEEP
+#   P = press: button held CYCLES clocks, then released 12 clocks
+#   B = bouncy press: 4 short bounces, then held CYCLES clocks
+#   G = glitch: button high CYCLES clocks (too short), then low 12 clocks
+#   I = idle: button low CYCLES clocks
+#   R = reset (CYCLES is ignored, write 0)
+# EXP_DIGIT = digit the display must show after the command
+# EXP_SLEEP = 1 sleep_led on, 0 off, 9 = do not check
+R 0  0 0
+P 12 1 0
+P 12 2 0
+G 3  2 0
+B 15 3 0
+P 40 4 0
+I 80 4 1
+P 12 5 0
+P 12 6 0
+P 20 7 0
+P 12 8 0
+P 12 9 0
+P 12 0 0
+G 7  0 9
+P 12 1 0
+R 0  0 0

@@ -3,6 +3,8 @@
 
 **Goal:** Read the sign-off DRC and LVS reports, then work through the mentor's broken example to a clean result.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Steps
 1. **Your own sign-off (15 min).** In the `l5_base` run, open:
    - `*-magic-drc/` and `*-klayout-drc/`: write down the violation count

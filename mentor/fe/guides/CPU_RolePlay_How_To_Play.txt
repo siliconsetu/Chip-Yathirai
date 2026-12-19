@@ -1,0 +1,66 @@
+CPU ROLE PLAY: HOW TO PLAY  (Chip Yathirai, Front End)
+=====================================================================
+Goal: 7 people act out an 8-bit CPU and run a real program (Fibonacci)
+by hand. Every number is 8 bits, so values run from 0 to 255.
+Time: about 30 to 40 minutes. You need slips of paper and a pen per role.
+
+1. THE ROLES (one person each)
+---------------------------------------------------------------------
+1 Memory (RAM)    Holds program (cells 0-18) and data (cells 100-102).
+                  On READ: give the cell at the bus address to Data Bus.
+                  On WRITE: store the Data Bus value in that cell.
+2 Address Bus     Carries the address from PC or Address Register to RAM.
+3 Data Bus        Carries values between the CPU and RAM, both ways.
+4 Control Bus     Carries the word READ or WRITE from Control Unit to RAM.
+5 Control Unit +  The boss. Fetches, decodes and executes each command
+  Command Reg.    using the decoder table and command cards (below).
+6 ALU + Registers Keeps registers A, B, C, D on paper. Adds A+B, takes
+                  1 off D, and tells the CU whether D is zero.
+7 PC + Address    Keeps the Program Counter (PC) and Address Register.
+  Register        Every new value goes straight to the Address Bus.
+
+Rule: nobody skips a bus. Values only move by being passed along one.
+
+2. THE LOOP THE CONTROL UNIT REPEATS
+---------------------------------------------------------------------
+FETCH   : PC -> Address Bus, say READ, put the Data Bus value in the
+          Command Register.
+DECODE  : look the number up in the table below.
+EXECUTE : follow that command's card, then go back to FETCH.
+Commands that carry an address are 2 bytes: the CU adds 1 to the PC,
+READs the next cell to get the address, and adds 1 again at the end.
+
+3. COMMAND TABLE
+---------------------------------------------------------------------
+ 0  LOAD (addr) -> A   read the address, then read that cell into A
+ 1  LOAD (addr) -> B   same, into B
+ 2  LOAD (addr) -> D   same, into D
+ 3  LOAD A -> (addr)   read the address, put A on Data Bus, say WRITE
+ 4  LOAD C -> (addr)   same, using C
+ 5  ADD A,B -> C       ALU adds A and B, result into C          (1 byte)
+ 6  DEC D              ALU takes 1 off D                         (1 byte)
+ 7  JMPDNZ (addr)      if D is not 0, PC = addr; if D is 0, go on
+ 8  OUT (addr)         read that cell and SHOUT "The output is ...!"
+ 9  HALT               stop. Everyone freezes.                   (1 byte)
+
+4. SET UP MEMORY (the Fibonacci program)
+---------------------------------------------------------------------
+Addr: 0  1   2 3   4 5   6 7 8   9 10  11 12  13 14 15 16 17  18
+Data: 2 100  0 101 1 102 5 0 102 3 101 4  102 6  7  2  8  102 9
+Data cells: [100] = 3 (iterations)   [101] = 1   [102] = 1
+Start: PC = 0. All registers = 0.
+
+5. WHAT SHOULD HAPPEN (check yourselves)
+---------------------------------------------------------------------
+Round 1: C = 1+1 = 2   cells become 101=1, 102=2   D = 2 -> jump to 2
+Round 2: C = 1+2 = 3   cells become 101=2, 102=3   D = 1 -> jump to 2
+Round 3: C = 2+3 = 5   cells become 101=3, 102=5   D = 0 -> no jump
+OUT (102): the CU shouts "The output is 5!"  Then HALT.
+
+6. AFTER THE GAME: TALK ABOUT IT
+---------------------------------------------------------------------
+* Which role was busiest? That is where a real CPU spends its time.
+* Set [100] = 0. DEC makes D = 255 and the loop runs 256 times. Why?
+* Set [100] = 12. The answer is 121, not 377. What overflowed?
+* What should the CPU do if it fetches a number that is not 0 to 9?
+These are the corner cases you will test in the verification lab.

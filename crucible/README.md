@@ -24,6 +24,8 @@ igny workspace sync
 cd 02_sim && igny run make           # expect: Doorbell simulation: 7/7 testbenches passed
 cd .. && igny run make lint
 igny run make synth                  # IHP SG13G2 cells if the PDK is cached, else generic gates
+igny run make lab1                   # CY Lab 1: lints and simulates cy/labs/doorbell/lab1_starter (LAB1_DECODER=1 adds the decoder)
+igny run make lab2                   # CY Lab 2: the student's testbench must pass their counter and fail the buggy one
 
 # CPU8 (FE labs)
 cd ../chipyatra_cpu8

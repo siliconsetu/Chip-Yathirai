@@ -1,24 +1,63 @@
 {
-  "id": "FE-RP1", "title": "CPU role-play: be the 8-bit CPU", "type": "roleplay", "stream": "FE", "hall": "Hall-FE",
-  "instructions": "Seven students act as one CPU and run the Fibonacci program by hand. Open your role card. Everyone else follows the register values and predicts the output.",
+  "id": "FE-RP1",
+  "title": "CPU role-play: be the 8-bit CPU",
+  "type": "roleplay",
+  "stream": "FE",
+  "hall": "Hall-FE",
+  "instructions": "Seven students act as one CPU and run the Fibonacci program by hand. Open your role card. Everyone else keeps a trace of PC, A, B, C, D and memory 101 and 102 on paper, and predicts the output before the run starts.",
   "roles": [
-    {"name": "Control Unit (with Command Register)", "brief": "You run the show.\n1. FETCH: ask the Address Bus to send the Program Counter value to Memory; tell the Control Bus 'read'; write the byte that comes back on the Data Bus into your Command Register.\n2. DECODE: look the byte up in the command table below.\n3. EXECUTE: follow the steps for that command.\n4. Go back to 1.\n\nCommand table:\n00 LOAD (a) -> A   01 LOAD (a) -> B   02 LOAD (a) -> D\n03 LOAD A -> (a)   04 LOAD C -> (a)   05 ADD A,B -> C\n06 DEC D   07 JMPDNZ a   08 OUT (a)   09 HALT\n\nTwo-byte commands (00-04, 07, 08): first move PC to the next byte and read it: that byte is the address 'a'.\nLOAD (a) -> X: put 'a' in the Address Register, read, write the data into register X, PC + 1.\nLOAD X -> (a): put 'a' in the Address Register, put register X on the Data Bus, tell the Control Bus 'write', PC + 1.\nADD: ask the ALU for A + B into C, PC + 1.\nDEC D: ask the ALU for D - 1, PC + 1.\nJMPDNZ a: ask the ALU whether D is zero. Not zero: PC = a. Zero: PC + 1.\nOUT (a): read mem[a] and announce 'The output is ...', PC + 1.\nHALT: stop and say 'Program finished'."},
-    {"name": "ALU and Registers A, B, C, D", "brief": "Keep the values of A, B, C and D on your screen or a whiteboard.\nOnly the Control Unit can ask you to change them.\nADD: C = A + B. Values are 8-bit: anything above 255 wraps around (say 'carry!').\nDEC D: D = D - 1 (0 - 1 wraps to 255).\nZero test for JMPDNZ: answer 'D is zero' or 'D is not zero'."},
-    {"name": "Program Counter and Address Register", "brief": "Keep the Program Counter (PC) and the Address Register (AR).\nPC starts at 0. When the Control Unit says 'PC + 1' or 'PC = a', update it.\nEvery time PC or AR changes, hand the new value to the Address Bus."},
-    {"name": "Memory (RAM, 256 bytes)", "brief": "You hold the program and the data.\nOn 'read': take the address from the Address Bus and give that byte to the Data Bus.\nOn 'write': take the address from the Address Bus and store the byte from the Data Bus there.\n\nProgram (address: bytes):\n0: 02 100   2: 00 101   4: 01 102   6: 05   7: 00 102\n9: 03 101   11: 04 102   13: 06   14: 07 2   16: 08 102   18: 09\n\nData: 100: 3 (iterations)   101: 1   102: 1"},
-    {"name": "Address Bus", "brief": "Carry addresses one way: from the Program Counter or the Address Register to Memory.\nAlways say which register the address came from."},
-    {"name": "Data Bus", "brief": "Carry data both ways between the CPU and Memory.\nSay the value out loud as you hand it over."},
-    {"name": "Control Bus", "brief": "Carry the command 'read' or 'write' from the Control Unit to Memory.\nMemory must not act until you deliver the command."}
+    {
+      "name": "Control Unit (with Command Register)",
+      "brief": "You run the show.\n1. FETCH: ask the Address Bus to send the Program Counter value to Memory; tell the Control Bus 'read'; write the byte that comes back on the Data Bus into your Command Register.\n2. DECODE: look the byte up in the command table below.\n3. EXECUTE: follow the steps for that command.\n4. Go back to 1.\n\nCommand table:\n00 LOAD (a) -> A   01 LOAD (a) -> B   02 LOAD (a) -> D\n03 LOAD A -> (a)   04 LOAD C -> (a)   05 ADD A,B -> C\n06 DEC D   07 JMPDNZ a   08 OUT (a)   09 HALT\n\nTwo-byte commands (00-04, 07, 08): first move PC to the next byte and read it: that byte is the address 'a'.\nLOAD (a) -> X: put 'a' in the Address Register, read, write the data into register X, PC + 1.\nLOAD X -> (a): put 'a' in the Address Register, put register X on the Data Bus, tell the Control Bus 'write', PC + 1.\nADD: ask the ALU for A + B into C, PC + 1.\nDEC D: ask the ALU for D - 1, PC + 1.\nJMPDNZ a: ask the ALU whether D is zero. Not zero: PC = a. Zero: PC + 1.\nOUT (a): read mem[a] and announce 'The output is ...', PC + 1.\nHALT: stop and say 'Program finished'."
+    },
+    {
+      "name": "ALU and Registers A, B, C, D",
+      "brief": "Keep the values of A, B, C and D on your screen or a whiteboard.\nOnly the Control Unit can ask you to change them.\nADD: C = A + B. Values are 8-bit: anything above 255 wraps around (say 'carry!').\nDEC D: D = D - 1 (0 - 1 wraps to 255).\nZero test for JMPDNZ: answer 'D is zero' or 'D is not zero'."
+    },
+    {
+      "name": "Program Counter and Address Register",
+      "brief": "Keep the Program Counter (PC) and the Address Register (AR).\nPC starts at 0. When the Control Unit says 'PC + 1' or 'PC = a', update it.\nEvery time PC or AR changes, hand the new value to the Address Bus."
+    },
+    {
+      "name": "Memory (RAM, 256 bytes)",
+      "brief": "You hold the program and the data.\nOn 'read': take the address from the Address Bus and give that byte to the Data Bus.\nOn 'write': take the address from the Address Bus and store the byte from the Data Bus there.\n\nProgram (address: bytes):\n0: 02 100   2: 00 101   4: 01 102   6: 05   7: 00 102\n9: 03 101   11: 04 102   13: 06   14: 07 2   16: 08 102   18: 09\n\nData: 100: 3 (iterations)   101: 1   102: 1"
+    },
+    {
+      "name": "Address Bus",
+      "brief": "Carry addresses one way: from the Program Counter or the Address Register to Memory.\nAlways say which register the address came from."
+    },
+    {
+      "name": "Data Bus",
+      "brief": "Carry data both ways between the CPU and Memory.\nSay the value out loud as you hand it over."
+    },
+    {
+      "name": "Control Bus",
+      "brief": "Carry the command 'read' or 'write' from the Control Unit to Memory.\nMemory must not act until you deliver the command."
+    }
   ],
   "checklist": [
-    "Before starting, everyone predicts the output for 3 iterations (answer: 5)",
-    "Round 2: set memory 100 to 0. What happens? (D wraps to 255: the loop runs 256 times)",
-    "Round 3: set memory 100 to 12. Why is the output 121, not 377? (8-bit overflow)",
+    "Before the run: write down the output you expect for 3 iterations.",
+    "Bus rule: a value only moves when a bus carries it. Memory never acts without a 'read' or 'write' from the Control Bus.",
+    "Address or value? LOAD (101) -> A loads what is stored in cell 101, not the number 101.",
+    "Predict, do not run: what happens if memory 100 is set to 0?",
+    "Predict, do not run: with memory 100 set to 12, the real answer is 377. What will this CPU print, and why?",
     "Spot the bug: what happens if the HALT at address 18 is missing?"
   ],
   "rubric": [
-    {"id": "output", "name": "Correct output", "max": 5},
-    {"id": "steps", "name": "Followed fetch, decode, execute", "max": 5},
-    {"id": "team", "name": "Clear communication", "max": 5}
+    {
+      "id": "output",
+      "name": "Correct output",
+      "max": 5
+    },
+    {
+      "id": "steps",
+      "name": "Followed fetch, decode, execute",
+      "max": 5
+    },
+    {
+      "id": "team",
+      "name": "Clear communication",
+      "max": 5
+    }
   ]
 }

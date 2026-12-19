@@ -7,7 +7,7 @@ This is an 8-bit multi-cycle CPU built from the CPU role-play instruction set, p
 | Data / address | 8-bit / 8-bit, 256-byte shared program and data memory (von Neumann) |
 | Registers | A, B, C, D, PC, AR (address register), IR (command register), plus a carry flag |
 | ISA | 10 opcodes: LOAD to A/B/D, store A/C, ADD, DEC, JMPDNZ, OUT, HALT. Illegal opcodes trap. |
-| Timing | Multi-cycle FSM with 8 states. A 1-byte op takes 3 cycles, a jump 4, and a load, store or out 6. |
+| Timing | Multi-cycle FSM with 8 states. A 1-byte op takes 3 cycles, a jump 4, a store 5, and a load or out 6. |
 
 ## Files
 * `rtl/cpu8_core.v`: the CPU, with the ISA table in its header.

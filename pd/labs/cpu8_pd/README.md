@@ -1,8 +1,8 @@
 # CPU8 physical design lab pack (PD stream, Sky130)
 
-DRAFT, 8 Dec 2026. These labs run on student laptops with LibreLane, the current name for OpenLane 2, and the Sky130A PDK. The case-study design is the **CPU8 core**. `src/cpu8_core.v` is copied unchanged from `FE/cpu8/rtl/`.
+These labs run on student laptops with LibreLane, the current name for OpenLane 2, and the Sky130A PDK. The case-study design is the **CPU8 core**. `src/cpu8_core.v` is copied unchanged from `fe/labs/cpu8/rtl/`.
 
-> **Status:** The variable names and step IDs were checked against LibreLane 3.0.17. **The flow has not been run end to end yet.** The proxy on the drafting machine blocked the Docker image download. The pilot laptop run must fill in the numbers marked _(pilot)_ and confirm that every step works.
+> **Status:** Checked end to end on a student laptop with LibreLane 3.0.17 (18 Dec 2026): the base run routes with 0 DRC, LVS matches, and setup and hold are met at 10 ns. The reference numbers are in `pd/decks/PD_CPU8_Results_Walkthrough.pptx`.
 
 ## Folder
 | Path | What |
@@ -12,12 +12,13 @@ DRAFT, 8 Dec 2026. These labs run on student laptops with LibreLane, the current
 | `constraints/pin_order.cfg` | Pin sides (Lab 2) |
 | `configs/base.json` | Baseline: 10 ns clock, 40% utilization, 50% density |
 | `configs/lab*.json` | One change per lab variant |
+| `tools/capture_stages.sh` | Results table and stage pictures for one run: `bash ../tools/capture_stages.sh <tag>` (see `tools/README.md`) |
 | `../../guides/` | Student lab guides, Labs 1 to 8, capstone checklist, assignments |
 | (mentor material) | `mentor/pd/` at the repo root: pilot and Lab 6 tools, the Lab 5 fix config, pilot steps. Not in the student copy. |
 
 ## Start every lab the same way
 ```bash
-cd ~/cpu8_pd/configs
+cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs
 python3 -m librelane --dockerized        # opens a shell inside the LibreLane container
 # inside the container:
 librelane --run-tag <name> <config>.json                         # full flow

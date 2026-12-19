@@ -6,6 +6,21 @@ Later this folder becomes a private repo linked as a submodule; until then, keep
 
 Paths below are from the repo root. Student files never depend on this folder.
 
+## Presenter decks
+The anchor decks the mentors present from (with speaker notes, staff names, "Run by" lines and answer-key notes) are here.
+Students get the `_Student` versions in `cy/decks/`, `fe/decks/` and `pd/decks/`: same teaching slides and numbering
+(except CY, where the opener's video-instructions slide is left out, so CY student slides after 10 are one lower),
+with every lab slide rewritten as GUIDE, FILES, STEPS (exact commands from `~/Chip-Yathirai`) and DONE.
+
+| Presenter deck | Student deck |
+|---|---|
+| `mentor/cy/decks/Anchor_CY_Chip_Yathirai.pptx` | `cy/decks/Anchor_CY_Chip_Yathirai_Student.pptx` |
+| `mentor/cy/decks/Anchor_CY_Verification_Doorbell.pptx` | `cy/decks/Anchor_CY_Verification_Doorbell_Student.pptx` |
+| `mentor/fe/decks/Anchor_FE_Chip_Yathirai.pptx` | `fe/decks/Anchor_FE_Chip_Yathirai_Student.pptx` |
+| `mentor/pd/decks/Anchor_PD_Chip_Yathirai.pptx` | `pd/decks/Anchor_PD_Chip_Yathirai_Student.pptx` |
+
+Slide numbers in the tables below are presenter-deck numbers.
+
 ## CY (common sessions)
 | What | Where | Used on |
 |---|---|---|
@@ -28,6 +43,7 @@ Paths below are from the repo root. Student files never depend on this folder.
 | Demo scripts 1 to 3 | `fe/guides/FE_Demo_Scripts.md` | FE deck slides 18, 42, 54 |
 | FE overview, status and reference results | `fe/guides/FE_Lab_Guides.md` | all FE labs |
 | Review of the CPU role-play pack | `fe/guides/CPU_RolePlay_Vetting.md` | FE-RP1 |
+| Role-play guides: how to play (with answers), mentor guide, manual version with the console | `fe/guides/CPU_RolePlay_How_To_Play.txt`, `CPU_RolePlay_Mentor_Guide.txt`, `CPU_RolePlay_Manual_with_Console_Guide.txt` | FE-RP1 |
 | Lab 7 reference refactor | `fe/cpu8/lab7/cpu8_core_lab7.v` | Lab 7, Demo 3 |
 | Lab 8 reference testbench | `fe/cpu8/lab8/tb_lab8.sv` | Lab 8 |
 | Lab 9 reference UVM bench | `fe/cpu8/uvm/cpu8_uvm_pkg.sv`, `fe/cpu8/uvm/run.sh` | Lab 9 |
@@ -41,8 +57,8 @@ Paths below are from the repo root. Student files never depend on this folder.
   `fe/labs/cpu8/tb/uvm/` (interface, top, UVM 2020-3.2). Reference: 300 programs, 0 mismatches, 100% (32/32).
 * Crucible `crucible/chipyatra_cpu8`: `make verify` and `make uvm` use the reference benches here when this folder is
   present, and the student starters when it is not.
-* Note: FE deck slides 63, 81 and 86 show code from the Lab 8 and Lab 9 reference benches (test 2, `cg_add`, the
-  scoreboard compare).
+* Note: presenter FE deck slides 63, 81 and 86 show code from the Lab 8 and Lab 9 reference benches (test 2, `cg_add`,
+  the scoreboard compare). The student deck shows the starter's TODOs there instead.
 
 ## PD (Physical Design stream)
 | What | Where | Used on |
@@ -51,6 +67,7 @@ Paths below are from the repo root. Student files never depend on this folder.
 | Pilot run steps | `pd/guides/PD_Pilot_Run_Steps.md` | before the program |
 | Lab 6 broken-run maker (writes `broken_drc_lvs/` and the key) | `pd/tools/make_lab6_broken.sh`, `pd/tools/lab6_inject.py` | PD Lab 6, FE Demo 1, PD slide 58 |
 | Pilot scripts | `pd/tools/run_pilot.sh`, `run_remaining.sh`, `stepwise_pilot.sh`, `collect_metrics.py`, `pilot_doorbell.json` | pilot |
+| Results deck: capture a run and build the deck | `pd/tools/capture_stages.sh` (in the container, from configs: `bash ../../../../mentor/pd/tools/capture_stages.sh`), then `python3 mentor/pd/tools/build_results_deck.py pd/labs/cpu8_pd/configs/stage_capture_p_base` | `pd/decks/PD_CPU8_Results_Walkthrough.pptx` |
 | Lab 5 fix reference config (60% / 70%) | `pd/configs/lab5_fix_ref.json` | PD Lab 5 |
 
 Make the Lab 6 broken run inside the LibreLane container, from `pd/labs/cpu8_pd/configs`:
@@ -61,6 +78,7 @@ Make the Lab 6 broken run inside the LibreLane container, from `pd/labs/cpu8_pd/
 | What | Where |
 |---|---|
 | Activity files with answer keys (all streams) | `hub/content/*.json`, images in `hub/content/media/` |
+| CPU role-play console (FE-RP1, phones or single-step demo; hub3) | `hub/cpu_roleplay/` (`python3 cpu_roleplay.py --port 8090 --pin <PIN>`, see its README) |
 
 `hub/hub.py` finds this folder by itself (`../mentor/hub/content`) when there is no `hub/content/` next to it.
 For a hub laptop or VPS package, copy `mentor/hub/content/` to `hub/content/`.

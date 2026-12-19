@@ -21,3 +21,15 @@ broken_drc_lvs_work/
 obj_hunt/
 hunt.out
 *.out
+stage_capture_*/
+stage_capture_*/
+
+# Crucible run outputs and local tool cache (made by igny run on each laptop)
+*.log
+crucible/*/crucible/
+crucible/*/00_lint/
+crucible/*/02_sim/lab1/
+crucible/*/02_sim/lab2/
+crucible/*/03_verification/
+crucible/*/04_synthesis/
+*.vvp

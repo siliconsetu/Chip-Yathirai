@@ -4,7 +4,7 @@
 **Goal:** the CPU8 you played this morning, as RTL: run its tests, lint it, synthesize it, and match the coding guidelines to real lines.
 
 ## Steps
-1. **Get the files (3 min).** `cd ~/Chip-Yathirai/fe/labs/cpu8` (or unzip `cpu8.zip` if the network is down).
+1. **Get the files (3 min).** `cd ~/Chip-Yathirai/fe/labs/cpu8` (no clone yet? unzip `Chip-Yathirai_repo.zip` from the USB kit into your home folder).
 2. **Simulate (5 min).**
    ```bash
    verilator --binary --timing --top-module tb_cpu8 tb/tb_cpu8.v rtl/*.v && ./obj_dir/Vtb_cpu8

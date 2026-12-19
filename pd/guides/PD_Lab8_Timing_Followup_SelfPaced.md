@@ -3,6 +3,8 @@
 
 **Goal:** Find the fastest clock your CPU8 core can meet on Sky130 after routing, then finish any lab you missed.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Steps
 1. **Fmax sweep.** Copy `base.json` to `sweep.json`. Run the full flow at 10, 9, 8, 7 and 6 ns, using tags `p10`, `p9` and so on. Each run takes about 2 minutes on a laptop.
 2. **Fill in the table, then plot WNS against period.** The curve may not be smooth: the tools make different choices at each period, so a tighter clock can sometimes give a slightly better slack. Explain any bump you see.

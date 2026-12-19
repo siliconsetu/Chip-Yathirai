@@ -3,6 +3,8 @@
 
 **Brief:** Produce a sign-off clean GDSII of `cpu8_core` on Sky130 at the **fastest clock period you can close**. The target is 8 ns or better. In the pilot, the base settings met 10 ns (+0.22 ns worst-corner slack) and missed 8 ns by about 0.12 ns, so you will need the Lab 7 resizer settings or a floor plan change to close 8 ns. Defend your result in PD-R2 at 15:20.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Checklist (tick each one with evidence: report path and value)
 - [ ] `capstone.json` saved, with every change commented
 - [ ] Synthesis: cell count, area, flip-flop count (71 expected)

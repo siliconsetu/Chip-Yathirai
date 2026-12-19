@@ -44,10 +44,47 @@ run_sim() {
     echo "Doorbell simulation: $n/7 testbenches passed"
     [ "$n" -eq 7 ]
 }
+run_lab1() {   # CY Lab 1: lint and simulate the student's counter (and decoder) from lab1_starter/
+    L=$SRC/lab1_starter; T=$SRC/02_testbenches; mkdir -p 02_sim/lab1
+    R verilator --lint-only -Wall -Wno-DECLFILENAME $L/bcd_counter.v |& tee 02_sim/lab1/lint.txt || true
+    R iverilog -g2012 -o 02_sim/lab1/tb_bcd_counter.out $T/tb_bcd_counter.v $L/bcd_counter.v
+    (cd 02_sim/lab1 && R vvp -n tb_bcd_counter.out) | tee 02_sim/lab1/tb_bcd_counter.log
+    ok=0; grep -q 'ALL TESTS PASSED' 02_sim/lab1/tb_bcd_counter.log && ok=1
+    if [ "${LAB1_DECODER:-0}" = 1 ]; then
+        R iverilog -g2012 -o 02_sim/lab1/tb_seg7_decoder.out $T/tb_seg7_decoder.v $L/seg7_decoder.v
+        (cd 02_sim/lab1 && R vvp -n tb_seg7_decoder.out) | tee 02_sim/lab1/tb_seg7_decoder.log
+        grep -q 'ALL 16 TESTS PASSED' 02_sim/lab1/tb_seg7_decoder.log || ok=0
+    fi
+    if [ $ok = 1 ]; then echo "PASS Lab 1 (waveform: 02_sim/lab1/tb_bcd_counter.vcd)"; else echo "FAIL Lab 1: fix lab1_starter and run again"; return 1; fi
+}
+run_lab2() {   # CY Lab 2: the student's testbench must PASS their counter and FAIL the buggy one
+    L2=$SRC/lab2_starter; mkdir -p 02_sim/lab2
+    R iverilog -g2012 -o 02_sim/lab2/mine.out $L2/tb_my_counter.v $SRC/lab1_starter/bcd_counter.v
+    (cd 02_sim/lab2 && R vvp -n mine.out) | tee 02_sim/lab2/mine.log
+    R iverilog -g2012 -o 02_sim/lab2/buggy.out $L2/tb_my_counter.v $L2/bcd_counter_buggy.v
+    (cd 02_sim/lab2 && R vvp -n buggy.out) | tee 02_sim/lab2/buggy.log
+    if grep -q '^PASS' 02_sim/lab2/mine.log && grep -q '^FAIL' 02_sim/lab2/buggy.log; then
+        echo "PASS Lab 2: your testbench passes your counter and catches the buggy one"
+    else echo "FAIL Lab 2: expected PASS on your counter and FAIL on the buggy one"; return 1; fi
+}
+run_verif() {  # CY verification session: TB1 directed, TB2 random, TB3 file input, TB4 all + coverage
+    V=$SRC/verif_session; O=03_verification; n=0
+    for t in tb1_directed tb2_random tb3_file_input tb4_all; do
+        R iverilog -g2012 -I $V -o $O/$t.out $V/$t.v $RTL_FILES
+        (cd $O && R vvp -n $t.out +stim=../$V/stimulus.txt) > $O/$t.log 2>&1 || true
+        if grep -q 'CHECKS PASSED' $O/$t.log; then n=$((n+1)); echo "  PASS $t"; else echo "  FAIL $t (see $O/$t.log)"; fi
+    done
+    grep -E 'coverage after|TOTAL' $O/tb4_all.log || true
+    echo "Verification session: $n/4 testbenches passed (results.csv and coverage.txt in $O/)"
+    [ "$n" -eq 4 ]
+}
 case "${1:-flow}" in
     lint) run_lint ;;
     sim) run_sim ;;
     synth) run_synth ;;
+    lab1) run_lab1 ;;
+    lab2) run_lab2 ;;
+    verif) run_verif ;;
     flow) run_lint; run_sim; run_synth ;;
-    *) echo 'Stages: lint sim synth flow' >&2; exit 2 ;;
+    *) echo 'Stages: lint sim synth flow lab1 lab2 verif' >&2; exit 2 ;;
 esac

@@ -1,6 +1,6 @@
 # FE guides (CPU8 case study)
 
-| Deck slide (title) | Session | Guide | Files |
+| Student deck slide (title), in `fe/decks/Anchor_FE_Chip_Yathirai_Student.pptx` | Session | Guide | Files |
 |---|---|---|---|
 | Lab 4: guided floor plan and placement | Day 2 S2 | FE_Lab4_Floorplan_Placement.md | `pd/labs/cpu8_pd/configs/` |
 | Lab 5: layout view, run DRC and LVS | Day 2 S3-S4 | FE_Lab5_Layout_DRC_LVS.md | `pd/labs/cpu8_pd/configs/` |
@@ -15,4 +15,4 @@
 | FE-R1 Sign-off review | Day 4 S4 | FE_Signoff_Checklist.md | hub FE-R1 |
 
 Quizzes and games run on the activity hub (`hub/`).
-Mentor material (demo scripts, the FE overview with reference results, solutions, answer keys) is in the top-level `mentor/` folder; see `mentor/README.md`. It is left out of the student copy.
+Mentor material (presenter decks, demo scripts, the FE overview with reference results, solutions, answer keys) is in the top-level `mentor/` folder; see `mentor/README.md`. It is left out of the student copy.

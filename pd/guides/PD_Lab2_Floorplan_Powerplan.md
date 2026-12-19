@@ -3,6 +3,8 @@
 
 **Goal:** See how utilization sets the core size, place the pins on purpose, and look at the power grid.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Steps
 1. **Baseline (10 min).** `librelane --run-tag l2_base --to OpenROAD.GeneratePDN base.json`
    then `librelane --last-run --flow OpenInOpenROAD base.json`

@@ -3,6 +3,8 @@
 
 **Goal:** Route the design fully, read the routing results, and fix a congested version.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Part A: start routing (Day 3 S1)
 1. Run the full flow on the baseline: `librelane --run-tag l5_base base.json`
 2. While it runs, open `*-openroad-globalrouting/` and then `*-openroad-detailedrouting/` as they appear.

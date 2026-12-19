@@ -3,6 +3,8 @@
 
 **Goal:** Place the cells, read the placement and early routing metrics, and see how density causes congestion.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Steps
 1. **Baseline placement (10 min).** `librelane --run-tag l3_base --to OpenROAD.GlobalRouting base.json`
    - Write down the utilization and the wirelength from the placement steps.

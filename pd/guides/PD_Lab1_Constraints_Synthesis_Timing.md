@@ -3,6 +3,8 @@
 
 **Goal:** Constrain the design, synthesize it, and read the timing report. Find the worst path and explain it.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Steps
 1. **Read the constraints (10 min).** Open `constraints/cpu8_core.sdc` and answer these on your sheet:
    - What is the clock period in `base.json`?

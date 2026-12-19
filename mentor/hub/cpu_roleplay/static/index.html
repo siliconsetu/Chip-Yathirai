@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU role-play</title>
+<style>
+:root{--bg:#0f1b2d;--card:#17263f;--ink:#eef3fb;--mut:#9fb3cf;--acc:#ffc44d;--ok:#4cd08a;--bad:#ff6b6b;--line:#2a3d5e}
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:.3em 0}a{color:var(--acc)}
+.wrap{max-width:720px;margin:auto;padding:14px}.card{background:var(--card);border-radius:12px;padding:14px;margin:10px 0}
+button{background:var(--acc);color:#1b1b1b;border:0;border-radius:8px;padding:10px 14px;font-size:16px;font-weight:700;margin:3px;cursor:pointer}
+button.sec{background:#2f4a73;color:var(--ink)}button:disabled{opacity:.4}
+input,select{font-size:18px;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0b1424;color:var(--ink);width:120px}
+input.wide{width:100%}.mut{color:var(--mut)}.err{color:var(--bad);font-weight:700}.ok{color:var(--ok)}
+.regs{display:flex;flex-wrap:wrap;gap:8px}.reg{background:#0b1424;border-radius:10px;padding:8px 12px;text-align:center;min-width:64px}
+.reg b{display:block;font-size:26px}.reg span{font-size:13px;color:var(--mut)}
+.item{border:2px solid var(--acc);border-radius:10px;padding:10px;margin:8px 0}
+table.mem{border-collapse:collapse;font-size:15px}table.mem td{border:1px solid var(--line);padding:4px 6px;text-align:center;min-width:34px}
+table.mem td.a{color:var(--mut);font-size:12px}td.hl{background:#5b4a12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.board{padding:14px}
+.log div{font-size:14px;padding:1px 0}.log .bad{color:var(--bad)}
+.big{font-size:30px;font-weight:700;color:var(--acc)}
+.bus{display:flex;gap:8px;margin:6px 0}.bus div{flex:1;background:#0b1424;border-radius:8px;padding:6px;text-align:center}
+.cmds button{font-size:14px;padding:8px 10px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s), app=$('#app'), P=location.pathname;
+const api=async(u,b)=>{const r=await fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});return r.json()};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tok=localStorage.getItem('rp_tok'), msg='', busy=false, lastSig='';
+const qt=new URLSearchParams(location.search).get('token'); if(qt){localStorage.setItem('rp_tok',qt);tok=qt}
+
+/* ---------------- join ---------------- */
+async function join(){
+  const d=await api('/api/roles');
+  let h=`<div class="wrap"><h1>CPU role-play</h1><p class="mut">Seven students per team play one 8-bit CPU. Pick your team and role.</p>
+  <div class="card"><input class="wide" id="nm" placeholder="Your name" value="${esc(localStorage.getItem('rp_name')||'')}"></div>`;
+  for(const t of d.teams){h+=`<div class="card"><h2>${esc(t.name)}</h2>`;
+    for(const [r,n] of d.roles){const tk=t.taken[r];
+      h+=`<button ${tk?'disabled class="sec"':''} onclick="doJoin('${t.id}','${r}')">${esc(n)}${tk?' ('+esc(tk)+')':''}</button>`}
+    h+='</div>'}
+  h+=`<div class="card"><h3>Watching? Predict the output</h3><input id="pv" type="number"> <button onclick="pred()">Send</button> <span id="pm"></span></div>
+  <p class="err" id="jm"></p></div>`;app.innerHTML=h;
+}
+async function doJoin(team,role){const name=$('#nm').value.trim();localStorage.setItem('rp_name',name);
+  const r=await api('/api/join',{team,role,name}); if(r.error){$('#jm').textContent=r.error;return}
+  localStorage.setItem('rp_tok',r.token); tok=r.token; location.href='/play'}
+async function pred(){const r=await api('/api/predict',{name:$('#nm').value,value:$('#pv').value});$('#pm').textContent=r.error||'Saved'}
+
+/* ---------------- player ---------------- */
+async function play(){
+  if(!tok){location.href='/';return}
+  const v=await api('/api/me?token='+encodeURIComponent(tok));
+  if(v.error){localStorage.removeItem('rp_tok');location.href='/';return}
+  if(busy)return;
+  const sig=JSON.stringify(v)+msg; if(sig===lastSig)return; lastSig=sig;   // redraw only when something changed
+  const keep={}; document.querySelectorAll('input[id],select[id]').forEach(e=>keep[e.id]=e.value); const fid=document.activeElement&&document.activeElement.id;
+  let h=`<div class="wrap"><h2>${esc(v.role_name)}</h2><p class="mut">${esc(v.team)} · ${esc(v.me)}</p>`;
+  if(v.halted)h+=`<div class="card big">Program finished</div>`;
+  if(v.regs){h+='<div class="card regs">';for(const[k,x]of Object.entries(v.regs))h+=`<div class="reg"><span>${k}</span><b>${x}</b></div>`;h+='</div>'}
+  if(v.role==='cu')h+=cuPanel(v);
+  h+=`<div class="card"><h3>Requests for you</h3>`;
+  if(!v.inbox.length)h+=`<p class="mut">${v.role==='cu'?'Use the commands above.':'Nothing yet. Wait for the next request.'}</p>`;
+  for(const it of v.inbox){h+=`<div class="item"><div>${esc(it.prompt)}</div><div style="margin-top:6px">`;
+    if(it.input==='choice')for(const c of it.choices)h+=`<button onclick="resp(${it.id},'${esc(c)}')">${esc(c)}</button>`;
+    else h+=`<input id="in${it.id}" type="number" min="0" max="255" onkeydown="if(event.key==='Enter')resp(${it.id})"> <button onclick="resp(${it.id})">Send</button>`;
+    h+='</div></div>'}
+  h+='</div>';
+  if(v.mem)h+=memPanel(v);
+  h+=`<p class="err">${esc(msg)}</p><p><a href="/" onclick="localStorage.removeItem('rp_tok')">Leave this role</a></p></div>`;
+  app.innerHTML=h;
+  for(const[k,x]of Object.entries(keep)){const e=document.getElementById(k); if(e&&x!=='')e.value=x}
+  if(fid&&document.getElementById(fid))document.getElementById(fid).focus();
+}
+function cuPanel(v){
+  const cm=Object.entries(v.cmds).map(([k,n])=>`<option value="${k}">${String(k).padStart(2,'0')} ${esc(n)}</option>`).join('');
+  return `<div class="card"><div class="regs">
+   <div class="reg"><span>Command Reg</span><b>${v.cr??'-'}</b></div><div class="reg"><span>Operand a</span><b>${v.op??'-'}</b></div>
+   <div class="reg"><span>Data Bus gave you</span><b>${v.last_data??'-'}</b></div><div class="reg"><span>Decoded</span><b style="font-size:16px">${v.decoded!=null?esc(v.cmds[v.decoded]):'-'}</b></div></div>
+   ${v.notice?`<p class="ok">ALU says: ${esc(v.notice)}</p>`:''}${v.output.length?`<p>Output so far: ${v.output.join(', ')}</p>`:''}</div>
+  <div class="card cmds"><h3>1. Fetch and decode</h3>
+   <button onclick="act('fetch')">FETCH: read at PC</button>
+   <input id="cr" type="number" placeholder="byte"> <button onclick="act('store_cr',{value:$('#cr').value})">Store in Command Register</button><br>
+   <select id="dc" style="width:auto">${cm}</select> <button onclick="act('decode',{cmd:$('#dc').value})">Decode</button>
+  <h3>2. Program Counter and addresses</h3>
+   <button onclick="act('pc_inc')">PC + 1</button>
+   <input id="pcs" type="number" placeholder="a"> <button onclick="act('pc_set',{value:$('#pcs').value})">PC = a (jump)</button><br>
+   <input id="opv" type="number" placeholder="byte"> <button onclick="act('store_op',{value:$('#opv').value})">Store as operand a</button><br>
+   <input id="arv" type="number" placeholder="a"> <button onclick="act('set_ar',{value:$('#arv').value})">Address Register = a</button>
+   <button onclick="act('read_ar')">Read at AR</button>
+  <h3>3. Registers and ALU</h3>
+   <select id="rg" style="width:auto"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+   <input id="rv" type="number" placeholder="byte"> <button onclick="act('set_reg',{reg:$('#rg').value,value:$('#rv').value})">Write byte into register</button><br>
+   <select id="wr" style="width:auto"><option>A</option><option>C</option><option>B</option><option>D</option></select>
+   <button onclick="act('write_reg',{reg:$('#wr').value})">Write register to memory at AR</button><br>
+   <button onclick="act('add')">ADD A+B -> C</button><button onclick="act('dec')">DEC D</button><button onclick="act('zero')">Ask: is D zero?</button>
+  <h3>4. Output</h3>
+   <input id="ov" type="number" placeholder="byte"> <button onclick="act('out',{value:$('#ov').value})">Announce output</button>
+   <button class="sec" onclick="act('halt')">HALT</button>
+  <details><summary class="mut">Command table and steps</summary><pre style="white-space:pre-wrap;font-size:13px">
+00 LOAD (a) -> A   01 LOAD (a) -> B   02 LOAD (a) -> D
+03 LOAD A -> (a)   04 LOAD C -> (a)   05 ADD A,B -> C
+06 DEC D   07 JMPDNZ a   08 OUT (a)   09 HALT
+Every command: FETCH, store the byte in the Command Register, Decode, PC + 1.
+Two-byte commands (00-04, 07, 08): FETCH again, store the byte as operand a, PC + 1.
+LOAD (a) -> X: Address Register = a, Read at AR, write the byte into X.
+LOAD X -> (a): Address Register = a, Write register X to memory at AR.
+ADD / DEC: ask the ALU.   JMPDNZ a: ask if D is zero; not zero: PC = a.
+OUT (a): Address Register = a, Read at AR, announce the byte.   HALT: stop.</pre></details></div>`;
+}
+function memPanel(v){const hl=v.access?v.access[1]:-1;let h='<div class="card"><h3>Memory</h3><table class="mem"><tr>';
+  const cells=[...Array(20).keys(),100,101,102];
+  cells.forEach((a,i)=>{h+=`<td class="${a===hl?'hl':''}"><div class="a">${a}</div>${v.mem[a]}</td>`;if(i%8===7)h+='</tr><tr>'});
+  return h+'</tr></table><p class="mut">Program at 0 to 18. Data: 100 iterations, 101 and 102 Fibonacci values.</p></div>'}
+async function act(action,extra){busy=true;lastSig='';const r=await api('/api/act',Object.assign({token:tok,action},extra||{}));busy=false;msg=r.error||'';document.activeElement.blur();play()}
+async function resp(id,val){if(val===undefined)val=$('#in'+id).value;busy=true;lastSig='';const e=$('#in'+id);if(e)e.value='';const r=await api('/api/respond',{token:tok,item:id,value:val});busy=false;msg=r.error||'';document.activeElement.blur();play()}
+
+/* ---------------- board ---------------- */
+async function board(){
+  const d=await api('/api/board');
+  let h=`<div class="board"><h1>CPU role-play <span class="mut" style="font-size:16px">join at ${esc(d.join||location.host)}</span></h1><div class="grid">`;
+  for(const t of d.teams){const r=t.reg, hl=t.access?t.access[1]:-1;
+    h+=`<div class="card"><h2>${esc(t.name)} ${t.halted?'<span class="ok">· finished</span>':''}</h2>
+    <div class="big">${esc(t.current||'Waiting to fetch...')}</div>
+    <div class="regs" style="margin-top:8px">${['PC','AR','CR','A','B','C','D'].map(k=>`<div class="reg"><span>${k}</span><b>${r[k]??'-'}</b></div>`).join('')}</div>
+    <div class="bus"><div>Address Bus<br><b>${t.buses.abus??'-'}</b></div><div>Data Bus<br><b>${t.buses.dbus??'-'}</b></div><div>Control Bus<br><b>${t.buses.cbus??'-'}</b></div></div>
+    <div style="margin:6px 0">${t.waiting.length?t.waiting.map(w=>`<div class="ok">Waiting for ${esc(w)}</div>`).join(''):(t.halted?'':'<div class="mut">Waiting for the Control Unit</div>')}</div>
+    <table class="mem"><tr>`;
+    const cells=[...Array(20).keys(),100,101,102];cells.forEach((a,i)=>{h+=`<td class="${a===hl?'hl':''}"><div class="a">${a}</div>${t.mem[a]}</td>`;if(i%12===11)h+='</tr><tr>'});
+    h+=`</tr></table><p>Instructions: <b>${t.instrs}</b> · Mistakes: <b class="${t.errors?'err':''}">${t.errors}</b> · Time: ${t.elapsed??0}s · Output: <b class="big" style="font-size:22px">${t.output.join(', ')||'-'}</b></p>
+    <div class="log">${t.log.slice().reverse().map(l=>`<div class="${l.bad?'bad':''}">${l.t} ${esc(l.text)}</div>`).join('')}</div></div>`}
+  app.innerHTML=h+'</div></div>';
+}
+
+/* ---------------- host ---------------- */
+let pin=sessionStorage.getItem('rp_pin')||'', hostMsg='';
+async function host(action,extra){
+  if(!pin){app.innerHTML=`<div class="wrap"><h2>Host</h2><input id="pin" type="password" placeholder="PIN"> <button onclick="pin=$('#pin').value;sessionStorage.setItem('rp_pin',pin);host()">Enter</button></div>`;return}
+  let d=await api('/api/host',Object.assign({pin,action},extra||{}));
+  hostMsg='';
+  if(d.error&&action==='step'){hostMsg=d.error;d=await api('/api/host',{pin});}
+  if(d.error){pin='';sessionStorage.removeItem('rp_pin');app.innerHTML=`<div class="wrap err">${esc(d.error)} <a href="/host">retry</a></div>`;return}
+  let h=`<div class="wrap"><h1>Host</h1><div class="card"><h3>Round</h3>
+   Iterations (memory 100): <select id="it" style="width:auto">${[1,2,3,0,12].map(n=>`<option ${n===d.iters?'selected':''}>${n}</option>`).join('')}</select>
+   <button onclick="if(confirm('Reset both CPUs?'))host('reset',{iters:+$('#it').value})">Reset both CPUs</button>
+   <p>Expected output: <b>${d.expected_output.join(', ')}</b> · ${d.instructions} instructions (about ${Math.round(d.instructions*8)} hand-offs)</p>
+   <p class="mut">Rounds from the card: 3 = 5 · 0 = loop runs 256 times · 12 = 121 (8-bit overflow). For a quick round use 1.</p></div>
+  <div class="card"><h3>Demo stepping (no players needed)</h3>
+   <p class="mut">The server plays every role correctly, one step at a time. Watch the board between steps. Start from a fresh CPU (Reset).</p>
+   ${d.teams.map(t=>`<p><b>${esc(t.name)}</b>: <button onclick="host('step',{team:'${t.id}',unit:'handoff'})">Next hand-off</button>
+     <button onclick="host('step',{team:'${t.id}',unit:'instr'})">Next instruction</button>
+     <button class="sec" onclick="host('step',{team:'${t.id}',unit:'end'})">Run to end</button></p>`).join('')}
+   ${hostMsg?`<p class="err">${esc(hostMsg)}</p>`:''}</div>
+  <div class="card"><h3>Mode</h3>
+   <label><input type="checkbox" style="width:auto" ${d.strict?'checked':''} onchange="host('strict',{on:this.checked})"> Strict: wrong values are rejected ("check again")</label><br>
+   <label><input type="checkbox" style="width:auto" ${d.auto_bus?'checked':''} onchange="host('auto_bus',{on:this.checked})"> Auto buses: buses forward by themselves (faster, 4 active roles)</label></div>
+  <div class="card"><h3>Teams</h3>`;
+  for(const t of d.teams){h+=`<p><input id="n_${t.id}" value="${esc(t.name)}" style="width:200px"></p><p>`;
+    for(const[r,n]of Object.entries(t.players))h+=`${esc(r)}: ${esc(n)} <button class="sec" onclick="host('free_role',{team:'${t.id}',role:'${r}'})">free</button> `;
+    h+='</p>'}
+  h+=`<button onclick="host('names',{names:{t1:$('#n_t1').value,t2:$('#n_t2').value}})">Save names</button>
+   <button class="sec" onclick="if(confirm('Remove all players?'))host('clear_players')">Remove all players</button></div>
+  <div class="card"><h3>Audience predictions (${d.predictions.length})</h3>${d.predictions.map(p=>`${esc(p.name)}: ${p.value}`).join(' · ')||'<span class="mut">none yet</span>'}</div>
+  <p><a href="/board" target="_blank">Open the board</a></p></div>`;
+  app.innerHTML=h;
+}
+
+if(P==='/board'){board();setInterval(board,800)}
+else if(P==='/host'){host()}
+else if(P==='/play'){play();setInterval(play,900)}
+else join();
+</script></body></html>

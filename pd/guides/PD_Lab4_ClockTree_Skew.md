@@ -3,6 +3,8 @@
 
 **Goal:** Build the clock tree for the CPU's 71 flip-flops, then read the skew and insertion delay and re-check hold.
 
+**Start (every lab):** in WSL (Ubuntu), `cd ~/Chip-Yathirai/pd/labs/cpu8_pd/configs`, then `python3 -m librelane --dockerized`. Type the `librelane ...` commands below inside that container shell. Runs land in `configs/runs/<tag>/`. To collect a run's numbers for your tables: `bash ../tools/capture_stages.sh <tag>`.
+
 ## Steps
 1. **Run through CTS (10 min).** `librelane --run-tag l4_cts --to OpenROAD.ResizerTimingPostCTS base.json`
 2. **Read the CTS report (15 min).** In `*-openroad-cts/`, find:

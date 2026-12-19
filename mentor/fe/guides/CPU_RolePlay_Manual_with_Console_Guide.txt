@@ -1,0 +1,278 @@
+CPU ROLE PLAY, MANUAL VERSION WITH THE SINGLE-STEP CONSOLE
+Mentor guide  (Chip Yathirai, Front End, activity FE-RP1)
+=====================================================================
+What changes from the phone version:
+  * Students play on PAPER with sticky notes. Nobody uses a phone and
+    nobody joins the console.
+  * The mentor runs the console (hub3_cpu_roleplay) on a laptop and
+    projects its BOARD. After the students make a move, the mentor
+    presses one step on the console. The board then shows the correct
+    state, and the room checks the paper CPU against the screen.
+  * The console is the referee. It plays every role correctly by itself
+    (its "Demo stepping"), so whatever it shows is the truth.
+
+Slot     : Day 3 S1, first 20 minutes (Hall-FE)
+Lead     : Mano      Support: Balaji (runs the console, see A4)
+Students' one-page rules: CPU_RolePlay_How_To_Play.txt
+The console's own manual: hub3_cpu_roleplay/README.md
+
+
+PART A. PREPARATION
+=====================================================================
+
+A1. Paper kit (day before)
+---------------------------------------------------------------------
+[ ] 7 role placards, big enough to read from the back row:
+    Control Unit, ALU + Registers, PC + Address Register, Memory,
+    Address Bus, Data Bus, Control Bus.
+[ ] Memory sheet: a table of cells 0 to 19 and 100 to 102 (the same
+    cells the board shows), filled in PENCIL:
+      Addr: 0  1   2 3   4 5   6 7 8   9 10  11 12  13 14 15 16 17  18 19
+      Data: 2 100  0 101 1 102 5 0 102 3 101 4  102 6  7  2  8  102 9  0
+      [100] = 3    [101] = 1    [102] = 1
+[ ] Register sheet (ALU): boxes A, B, C, D, all 0.
+[ ] PC/AR sheet: boxes PC and AR, both 0.
+[ ] Control Unit sheet: boxes "Command Register" and "operand a",
+    plus a printed command table (00 to 09).
+[ ] Sticky notes and 3 markers for the bus players. Every value that
+    moves goes on a sticky note that is physically carried.
+[ ] An eraser for Memory (cells 101 and 102 get overwritten).
+
+A2. Console laptop (day before, 10 minutes)
+---------------------------------------------------------------------
+[ ] Copy the folder hub3_cpu_roleplay to the laptop (Python 3.8+ only,
+    nothing to install).
+[ ] Start it:   python3 cpu_roleplay.py --port 8090 --pin <your PIN>
+[ ] Open http://localhost:8090/board  and  http://localhost:8090/host
+[ ] Rehearse once: on /host set Iterations = 3, press "Reset both
+    CPUs", then press "Next instruction" 27 times on Team 1. The board
+    must end with output 5 and "PROGRAM FINISHED". Reset again after.
+
+A3. Console settings for the session
+---------------------------------------------------------------------
+[ ] Iterations (memory 100) = 3, then "Reset both CPUs". Demo stepping
+    only starts from a freshly reset CPU.
+[ ] "Auto buses" OFF. With it on, the console skips the bus moves and
+    will no longer match the people walking with sticky notes.
+[ ] "Strict" does not matter here (it only affects players on phones).
+[ ] The board always shows two CPUs. Rename Team 1 to the class name
+    and Team 2 to "not used" (host page, team names), and only ever
+    step Team 1.
+
+A4. Screens and people (in the hall, 10 minutes before)
+---------------------------------------------------------------------
+* Projector: the /board page only.
+* The /host page must NOT be on the projector (it shows the expected
+  output). Best setup: extended display, with /host on the laptop
+  screen. Otherwise open /host on the console operator's phone at
+  http://<laptop-ip>:8090/host on the same wifi or hotspot.
+* The console operator (Balaji) sits by the laptop and presses steps
+  when the lead says "check". The lead stays with the students.
+* Stand the 7 players like the CPU diagram: Memory on one side, the
+  three buses in the middle, Control Unit, ALU and PC/AR together as
+  the CPU. Put the paper sheets where the room can see them.
+
+
+PART B. BRIEFING (about 3 minutes, read aloud)
+=====================================================================
+"These seven people are now one 8-bit CPU: every number is 0 to 255.
+ Memory is numbered boxes. It cannot think; it only answers READ and
+ WRITE. The Address Bus says WHICH box, the Data Bus carries WHAT is
+ in it, the Control Bus says READ or WRITE. Nothing moves unless a
+ bus carries it, on a sticky note.
+ The Control Unit repeats three steps: FETCH the next command from the
+ address in PC, DECODE it with the table, EXECUTE it.
+ The program prints a Fibonacci number. Cell 100 says how many rounds.
+
+ On the screen is a perfect copy of this CPU. Our CPU moves first.
+ Then we press one step on the screen and check: same PC? same
+ registers? same memory? If the screen and the paper disagree, the
+ paper CPU has a bug, and we find it together.
+
+ Everyone else: you are the debuggers. Keep PC, A, B, C, D, cell 101
+ and cell 102 on paper. First, write down what you think it prints."
+
+Take 3 or 4 predictions and write them on the whiteboard.
+
+
+PART C. RUNNING IT
+=====================================================================
+
+C1. The one rule for the console: students FIRST, screen SECOND
+---------------------------------------------------------------------
+The board shows "Waiting for: <role>: <exact request>". That line
+gives away the next move. So:
+  * The students act first, on paper.
+  * Then the lead says "check" and the operator presses the step.
+  * The room compares. Only then the next move.
+Exception: for the very first fetch you may step first and read the
+"Waiting for" line aloud, as a demonstration of how the screen talks.
+
+C2. Two speeds
+---------------------------------------------------------------------
+SLOW, "Next hand-off": one move per press. Use it for the first
+  command (LOAD (100) -> D, 29 presses) and, if time allows, for the
+  first STORE command (LOAD A -> (101), at PC 9). Some presses only
+  show the Control Unit giving an order; the next press is the role
+  carrying it out. That is fine: it mirrors "CU speaks, role acts".
+FAST, "Next instruction": one press per command. Use it for the
+  rest. The students run the whole command on paper, the CU says
+  "done", the operator presses once, the room checks the table in C4.
+"Run to end": only if time runs out. It finishes the program on screen
+  so the room still sees the output.
+No undo: the console cannot step backwards. If the paper CPU goes
+  wrong, fix the paper to match the screen and carry on.
+
+C3. Slow mode, first command, press by press (LOAD (100) -> D)
+---------------------------------------------------------------------
+ Paper move (students)                        Screen after the press
+ 1  CU: "Fetch!"                               CU: FETCH (read at PC)
+ 2  PC/AR writes 0, hands it to Address Bus    waiting: Address Bus
+ 3  Address Bus takes 0 to Memory              Address Bus -> Memory: 0
+ 4  Control Bus tells Memory "read"            Control Bus -> Memory: read
+ 5  Memory looks up cell 0: 2                  Memory: read [0] = 2
+ 6  Data Bus carries 2 to the CU               Data Bus -> CU: 2
+ 7  CU writes 2 in the Command Register        Command Register = 2, CR 2
+ 8  CU: "2 is LOAD (a) -> D, two bytes"        DECODE 2 = LOAD (a) -> D
+ 9  CU: "PC plus 1"                            waiting: PC + 1
+10  PC/AR: PC = 1                              PC = 1
+11-16  Same fetch again at PC 1: Memory gives 100 to the CU
+17  CU: "operand a is 100"                     operand a = 100
+18-19  CU: "PC plus 1". PC/AR: PC = 2          PC = 2
+20-21  CU: "AR = 100". PC/AR: AR = 100         AR = 100
+22-27  CU: "read at AR". AR -> Address Bus,
+       read, Memory gives 3 from cell 100,
+       Data Bus carries 3 to the CU            Data Bus -> CU: 3
+28-29  CU: "write 3 into D". ALU: D = 3        Register D = 3
+ Check now: PC 2, AR 100, D 3. Command 1 of 27 is done.
+
+ The STORE command (PC 9, LOAD A -> (101)) is the only new pattern:
+ after the fetch, the operand and AR = 101, the CU says "write
+ register A". Three things happen: AR goes on the Address Bus, the ALU
+ puts A on the Data Bus, the Control Bus says WRITE. Memory stores
+ only when all three have arrived (address, command, data).
+
+C4. Fast mode: what the screen must show after each "Next instruction"
+---------------------------------------------------------------------
+ #  Command          PC  AR   A  B  C  D   [101] [102]  Out
+ 1  LOAD (100)->D     2  100  0  0  0  3     1     1
+ --- loop 1 ---
+ 2  LOAD (101)->A     4  101  1  0  0  3     1     1
+ 3  LOAD (102)->B     6  102  1  1  0  3     1     1
+ 4  ADD A,B->C        7  102  1  1  2  3     1     1
+ 5  LOAD (102)->A     9  102  1  1  2  3     1     1
+ 6  LOAD A->(101)    11  101  1  1  2  3     1     1
+ 7  LOAD C->(102)    13  102  1  1  2  3     1     2
+ 8  DEC D            14  102  1  1  2  2     1     2
+ 9  JMPDNZ 2          2  102  1  1  2  2     1     2     (jumps)
+ --- loop 2 ---
+10  LOAD (101)->A     4  101  1  1  2  2     1     2
+11  LOAD (102)->B     6  102  1  2  2  2     1     2
+12  ADD A,B->C        7  102  1  2  3  2     1     2
+13  LOAD (102)->A     9  102  2  2  3  2     1     2
+14  LOAD A->(101)    11  101  2  2  3  2     2     2
+15  LOAD C->(102)    13  102  2  2  3  2     2     3
+16  DEC D            14  102  2  2  3  1     2     3
+17  JMPDNZ 2          2  102  2  2  3  1     2     3     (jumps)
+ --- loop 3 ---
+18  LOAD (101)->A     4  101  2  2  3  1     2     3
+19  LOAD (102)->B     6  102  2  3  3  1     2     3
+20  ADD A,B->C        7  102  2  3  5  1     2     3
+21  LOAD (102)->A     9  102  3  3  5  1     2     3
+22  LOAD A->(101)    11  101  3  3  5  1     3     3
+23  LOAD C->(102)    13  102  3  3  5  1     3     5
+24  DEC D            14  102  3  3  5  0     3     5
+25  JMPDNZ 2         16  102  3  3  5  0     3     5     (no jump)
+26  OUT (102)        18  102  3  3  5  0     3     5      5
+27  HALT             19  102  3  3  5  0     3     5      5
+ (Verified on the console: 27 instructions, 636 hand-offs, output 5.)
+ Two things that surprise people, both correct:
+ * JMPDNZ does not use AR, so AR stays 102.
+ * After HALT the PC shows 19: the PC + 1 happens before HALT acts.
+
+C5. Time plan (20 minutes)
+---------------------------------------------------------------------
+ 0-3   Briefing and predictions
+ 3-9   Command 1 in slow mode (29 presses), then commands 2 to 5 in
+       fast mode with every bus step said aloud
+ 9-10  Command 6 (the STORE) slowly, or at least narrated in full
+10-14  Commands 7 to 25 in fast mode. From loop 2 the players may skip
+       the walking: the CU names the command, ALU and Memory say their
+       new values, the operator presses, the room checks.
+14-15  OUT and HALT. CU shouts "The output is 5!" Compare predictions.
+15-17  Predict, do not run: Iterations 0 and 12 (C6)
+17-20  Debrief and bridge to cpu8_core.v (C7)
+ Behind at minute 12? Press "Run to end" and go to the output.
+ Very short slot? Set Iterations = 1 before Reset: 11 commands,
+ output 2.
+
+C6. Predict, then show on the console (do not play these)
+---------------------------------------------------------------------
+ Iterations 0: ask what happens. DEC runs before the zero test, so D
+   goes 0 -> 255 and the loop runs 256 times. To prove it: on /host
+   set Iterations = 0, Reset, press "Run to end" on Team 1. The board
+   shows output 88 after 2,051 instructions (cell 102 has overflowed
+   many times). By hand that would take the rest of the week.
+ Iterations 12: ask what it prints. The real answer is 377, but 8 bits
+   stop at 255: 377 - 256 = 121. Set Iterations = 12, Reset, "Run to
+   end": the board shows 121 after 99 instructions. (The "carry!"
+   line in the log has scrolled off the board by the end, so say it.)
+ Missing HALT: ask what happens. The CU would fetch cell 19, which
+   holds 0 (LOAD (a) -> A), and run off into empty memory.
+
+C7. Debrief (3 minutes)
+---------------------------------------------------------------------
+ * How many hand-offs did 27 commands take? (636.) Who did most of
+   them? (The buses and Memory.) That traffic is why caches exist.
+ * How many READ trips does one LOAD need? (Three: command, address,
+   data.) In cpu8_core.v each trip is one clock cycle.
+ * Show the states in cpu8_core.v: S_FETCH, S_IR, S_DEC, S_OPND, S_MRD,
+   S_MDAT, S_MWR, S_HALT. Match each to a moment from C3.
+ * The console was a "golden model": every step compared against a
+   reference. That is exactly what the testbench does in the
+   verification labs.
+
+
+PART D. MENTOR TIPS FOR THIS VERSION
+=====================================================================
+ 1. Never step the console ahead of the students (C1). If the room can
+    read the next move off the screen, the role play becomes copying.
+ 2. Make "check" a ritual. After each press, ask a debugger to read
+    the board's PC and registers aloud and a player to read theirs.
+    Mismatches are the best teaching moments: stop and ask "which role
+    went wrong, and where?"
+ 3. When paper and screen disagree, the screen is right. Fix the paper
+    (Memory rubs out, PC/AR rewrites) and continue. Do not try to
+    replay the step: the console has no undo.
+ 4. Watch these mistakes (the screen will expose them):
+    - Address vs value: LOAD (101) -> A loads what is IN cell 101.
+    - PC goes up twice for two-byte commands: once after the command
+      byte, once after the address byte (see C3 steps 9 and 18).
+    - Memory acting before the Control Bus says READ or WRITE.
+    - Memory not rubbing out the old value in 101 or 102.
+    - JMPDNZ: PC first goes to 16, then jumps back to 2 if D is not 0.
+ 5. If someone presses a wrong button (for example the step on Team 2,
+    or Reset by mistake): press "Reset both CPUs", then "Next
+    instruction" until the screen catches up with the paper. Use the
+    table in C4 to know where to stop.
+ 6. Keep /host off the projector. It shows the expected output and
+    the audience predictions.
+ 7. If the laptop or console fails, carry on with paper only and use
+    the table in C4 as the answer key. Nothing in the activity depends
+    on the screen except the checking.
+ 8. Use the board's event log in the debrief: scroll it to show the
+    long chain of small moves behind one line of assembly.
+
+
+PART E. HUB AND CONSOLE NOTES
+=====================================================================
+ * The console is a separate program from the main hub. It is not on
+   mepco.intranet.siliconsetu.in today; it runs on the mentor laptop
+   (port 8090). Students do not need to open it in this version.
+ * The main hub card FE-RP1 is still useful for the role cards and the
+   checklist. Use the answer-free version prepared earlier:
+   FE/roleplay_hub_update/FE-RP1.json (see CPU_RolePlay_Mentor_Guide.txt,
+   Part E, for how to install it).
+ * If you later want the console on the intranet hub instead of a
+   laptop, it needs its own nginx path or port and a strong PIN; that
+   is a separate change.

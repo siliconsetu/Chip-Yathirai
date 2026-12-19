@@ -1,0 +1,231 @@
+CPU ROLE PLAY: FULL MENTOR GUIDE  (Chip Yathirai, Front End)
+=====================================================================
+Activity : FE-RP1 on the hub (Hall-FE)
+Slot     : Day 3 S1, first 20 minutes, before "RTL in depth"
+Lead     : Mano      Support: Balaji
+Why      : Students act out fetch, decode and execute before they read
+           cpu8_core.v. Every step they do by hand becomes one state of
+           the RTL later the same morning.
+Students' one-page rules: CPU_RolePlay_How_To_Play.txt (same folder).
+
+
+PART A. PREPARATION
+=====================================================================
+
+A1. The day before
+---------------------------------------------------------------------
+[ ] Pick the 7 players in advance (ask for volunteers in Day 2 S4, or
+    choose 7 who have been quiet). Picking them on the spot costs about
+    3 minutes. Give the Control Unit role to someone confident and
+    loud: they set the pace for everyone.
+[ ] Make sure the updated FE-RP1 card is on the hub (see Part D).
+[ ] Print, or write on A4 sheets:
+      - 7 role placards (big role name, readable from the back row)
+      - Memory sheet: a table of cells 0 to 18 and 100 to 102, with the
+        values from section A3 below, in pencil so cells can be changed
+      - Register sheet for the ALU: boxes A, B, C, D
+      - PC / AR sheet: boxes PC and AR
+[ ] Get a pad of sticky notes and 3 markers. Bus players write each
+    value on a sticky note and physically carry it. This is the most
+    useful prop: it makes "a value moves on a bus" something people see.
+[ ] Make a blank trace table for the audience on the whiteboard or the
+    projector (columns: PC | command | A | B | C | D | m101 | m102).
+
+A2. In the hall, 10 minutes before
+---------------------------------------------------------------------
+[ ] Open the hub host page (/host, PIN) and set FE-RP1 to OPEN.
+[ ] Stand the 7 players in the layout of the CPU diagram:
+
+        [Memory]  <---- Address Bus  <----  [PC + AR]
+           ^  |
+           |  +-------> Data Bus  <-------> [Control Unit]  <--> [ALU+Regs]
+           |                                       |
+           +----------- Control Bus  <-------------+
+
+    Memory stands on one side (outside the CPU). The three buses stand
+    in between. The Control Unit, ALU and PC/AR stand together as the
+    CPU. Distance matters: the walk between CPU and Memory is the
+    "memory latency" you will talk about at the end.
+[ ] Every player opens their role card on the hub on their phone.
+
+A3. Starting state (check before you say "go")
+---------------------------------------------------------------------
+Memory, program:
+  Addr: 0  1   2 3   4 5   6 7 8   9 10  11 12  13 14 15 16 17  18
+  Data: 2 100  0 101 1 102 5 0 102 3 101 4  102 6  7  2  8  102 9
+Memory, data:  [100] = 3   [101] = 1   [102] = 1
+PC = 0, AR = 0, A = B = C = D = 0, Command Register empty.
+
+
+PART B. BRIEFING TO GIVE THE STUDENTS (about 3 minutes, read aloud)
+=====================================================================
+"For the next 15 minutes, these seven people are one computer chip.
+ It is an 8-bit CPU: every number is between 0 and 255.
+
+ Memory holds the program and the data. It is just numbered boxes.
+ It cannot think. It only answers 'read' and 'write'.
+
+ The three buses are wires. The Address Bus says WHICH box. The Data
+ Bus carries WHAT is in the box. The Control Bus says READ or WRITE.
+ Nothing moves unless a bus carries it.
+
+ The Control Unit is the boss. It repeats three steps forever:
+   FETCH:   get the next command from memory, at the address in PC
+   DECODE:  look the number up in the command table
+   EXECUTE: do what that command's card says
+ The ALU does the maths and holds registers A, B, C and D. PC/AR keep
+ track of where we are in the program.
+
+ The program computes Fibonacci numbers: 1, 1, 2, 3, 5, 8 ...
+ Memory cell 100 says how many rounds to run. It is set to 3.
+
+ Everyone who is not playing: you are the debugger. On paper, track
+ PC, A, B, C, D and cells 101 and 102. If the CPU makes a mistake,
+ put your hand up. First: write down what you think it will print."
+
+Then take 3 or 4 predictions from the room, write them on the board,
+and start.
+
+
+PART C. RUNNING IT
+=====================================================================
+
+C1. Time plan (20 minutes)
+---------------------------------------------------------------------
+ 0-3   Briefing (Part B) and predictions
+ 3-9   First command and first loop SLOWLY, every bus step said aloud
+ 9-13  Loops 2 and 3 in "express mode" (see tips)
+13-14  OUT and HALT. The CU shouts the output. Compare with predictions.
+14-17  Rounds 2 and 3: predict and discuss, do NOT run them
+17-20  Debrief and bridge to the RTL (C5)
+
+C2. Worked example: the very first command (do this one slowly)
+---------------------------------------------------------------------
+ CU    : "Fetch. PC to the Address Bus."
+ PC/AR : writes 0 on a sticky note, gives it to the Address Bus.
+ AB    : walks to Memory: "Address 0, from the PC."
+ CU    : tells the Control Bus "READ". CB walks to Memory: "Read!"
+ Memory: looks up cell 0, writes 2, gives it to the Data Bus.
+ DB    : "Value 2" and hands it to the CU. CU writes 2 in the
+         Command Register.
+ CU    : "Decode: 2 is LOAD (address) -> D. It is 2 bytes long."
+ CU    : "PC plus 1." PC becomes 1 and goes to Memory via the AB.
+         READ. Memory gives 100. That is the address.
+ CU    : "AR = 100." AR goes to Memory via the AB. READ. Memory gives 3.
+ CU    : gives 3 to the ALU: "Put this in D." D = 3.
+ CU    : "PC plus 1." PC = 2. "Next command. Fetch."
+
+C3. Answer key: one line per command (keep this to yourself)
+---------------------------------------------------------------------
+ PC  Command          Result
+  0  LOAD (100)->D    D = 3
+ --- loop 1 ---
+  2  LOAD (101)->A    A = 1
+  4  LOAD (102)->B    B = 1
+  6  ADD A,B->C       C = 2
+  7  LOAD (102)->A    A = 1
+  9  LOAD A->(101)    cell 101 = 1
+ 11  LOAD C->(102)    cell 102 = 2
+ 13  DEC D            D = 2
+ 14  JMPDNZ 2         D is not 0, so PC = 2
+ --- loop 2 ---       A=1 B=2 C=3 A=2  cell101=2 cell102=3  D=1  jump
+ --- loop 3 ---       A=2 B=3 C=5 A=3  cell101=3 cell102=5  D=0  no jump
+ 16  OUT (102)        "The output is 5!"
+ 18  HALT             "Program finished."
+ That is 27 commands. Loops 2 and 3 repeat loop 1 exactly.
+
+C4. Rounds 2 and 3: predict, do NOT run
+---------------------------------------------------------------------
+ Round 2: set cell 100 to 0. DEC runs BEFORE the zero test, so D goes
+   0 -> 255 and the loop runs 256 times. This is the "corner case"
+   that the verification lab will hunt for.
+ Round 3: set cell 100 to 12. The real Fibonacci answer is 377, but an
+   8-bit register cannot hold more than 255: 377 - 256 = 121. The ALU
+   should shout "carry!". Our RTL adds a carry output for this.
+ Bug question: without the HALT at 18, the CU fetches cell 19, which is
+   0, so it runs "LOAD (?) -> A" on empty memory forever. Ask: what
+   should a real chip do with a command it does not know? (Our RTL
+   stops and raises "illegal".)
+
+C5. Debrief and bridge to the RTL (3 minutes)
+---------------------------------------------------------------------
+ Ask the room:
+ * Which player did the most walking? (The buses and Memory.) That
+   walking is why real CPUs have caches.
+ * How many "READ" trips did one LOAD need? (Three: the command, the
+   address, the data.) In cpu8_core.v each trip is one clock cycle.
+ * Show the state list in cpu8_core.v: S_FETCH, S_IR, S_DEC, S_OPND,
+   S_MRD, S_MDAT, S_MWR, S_HALT. Point at each one and name the moment
+   in the role play where it happened. This is the hook for the rest
+   of S1.
+ Exit check: any pair can explain fetch, decode and execute in their
+ own words.
+
+
+PART D. MENTOR TIPS FOR DOING IT RIGHT
+=====================================================================
+ 1. Go slow first, then fast. Narrate every bus step for the first
+    command and the first loop. Once the room has the pattern, switch
+    to "express mode": the CU just says "LOAD 101 into A, A is 1" and
+    skips the walking. If you reach minute 12 and are still in loop 2,
+    finish loop 2 in express mode and jump straight to OUT.
+    Back-up plan if you are very short of time: set cell 100 to 2 before
+    starting. The output is then 3.
+ 2. Enforce the bus rule. Memory must not answer until the Control Bus
+    says READ. Registers must not change unless the CU asks. When
+    someone breaks the rule, stop and ask the room "who is allowed to
+    do that?" These moments teach more than a smooth run.
+ 3. Address versus value is the number one confusion.
+    "LOAD (101) -> A" means "the number stored in cell 101", not 101.
+    Point at the Memory sheet every time until it sticks.
+ 4. Two-byte commands increase PC twice: once to read the address byte,
+    and once at the end. Single-byte commands (ADD, DEC, HALT) only
+    once. Players often forget the second +1 and re-read the address
+    as a command.
+ 5. "LOAD A -> (101)" is really a STORE (a write). Say so out loud: the
+    naming in this instruction set is old-fashioned on purpose.
+ 6. Memory must really erase and rewrite cells 101 and 102. If the
+    Memory player only remembers the new values, loop 3 will be wrong.
+ 7. Use the audience. Every few commands ask a random student "what is
+    PC now?" or "what is in D?" This keeps 50 people awake while 7 play.
+ 8. Let mistakes happen, then let the audience catch them. A wrong
+    result found by the "debuggers" is the best lead-in to the
+    verification sessions.
+ 9. Do not project the hub card's answers (C3, C4 are in this guide
+    only). After the update in Part E, the hub card no longer shows them.
+10. Scoring is optional. If you want to use it, the panel enters 0-5 for
+    output, steps and communication under the team name "CPU team" on
+    the hub. Keep it light; the point is the discussion.
+
+
+PART E. WHAT TO UPDATE ON THE HUB (mepco.intranet.siliconsetu.in)
+=====================================================================
+ Problem found: the FE-RP1 card shows its checklist to every student,
+ and today the checklist has the answers in brackets ("answer: 5",
+ "the loop runs 256 times", "8-bit overflow"). The hub does not hide
+ the checklist from students, so the room sees the answers before it
+ predicts. The checklist also says "set memory 100 to 0. What
+ happens?", which invites a 256-loop run nobody has time for.
+
+ Fix: replace one file. The new version is ready at
+   FE/roleplay_hub_update/FE-RP1.json
+ It changes only the "instructions" and "checklist" fields. The roles,
+ the command table, the memory contents and the rubric are unchanged.
+ New checklist (no answers, rounds 2 and 3 marked "predict, do not
+ run", and two of the mentor rules from Part D for everyone to see).
+ It passes "hub.py --check" with all 19 activities.
+
+ Steps on the server (as root):
+   cp FE-RP1.json /opt/chip-yathirai-hub/content/FE-RP1.json
+   chown root:cyhub /opt/chip-yathirai-hub/content/FE-RP1.json
+   chmod o-rwx /opt/chip-yathirai-hub/content/FE-RP1.json
+   python3 /opt/chip-yathirai-hub/hub.py --check --results /tmp/cyhub-check
+   systemctl restart chip-yathirai-hub
+ Then open https://mepco.intranet.siliconsetu.in/ on a phone, open
+ FE-RP1 and check the checklist shows no answers.
+ Note: a restart keeps saved scores, but every activity goes back to
+ CLOSED, so do it outside a live session and re-open FE-RP1 on /host.
+
+ Also update the copies in the project so the next build does not undo
+ the fix: hub.zip and hub_vps/chip-yathirai-hub-vps.zip
+ (content/FE-RP1.json in both).
